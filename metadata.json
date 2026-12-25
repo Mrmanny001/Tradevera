@@ -1,0 +1,10 @@
+{
+  "name": "Trade Vera",
+  "description": "Free trading journal, performance analytics, prop risk engine, and broker trade sync workspace.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

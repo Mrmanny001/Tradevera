@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0B0B0D"/>
+  <meta name="description" content="Import broker CSV reports, log trades manually, or link supported read-only accounts in Trade Vera."/>
+  <title>Broker Integration — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high"/>
+  <link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/>
+  <script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"light",t=null;try{t=localStorage.getItem(k);if(localStorage.getItem("trade-vera-sidebar-collapsed")==="1")r.dataset.sidebarCollapsed="true"}catch(e){}r.dataset.theme=t||d}())</script>
+  <link rel="stylesheet" href="/workspace.css"/>
+</head>
+<body data-theme-default="dark" data-page="broker-integration">
+  <div class="app-shell">
+    <div class="mobile-topbar">
+      <a class="brand" href="/"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span>Trade Vera</span></a>
+      <button class="mobile-menu-btn" type="button" data-menu-toggle aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="sidebar-brand-link" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="sidebar-brand-text">Trade Vera</span></a>
+        <button class="sidebar-mobile-close" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sidebar-actions">
+        <a class="sidebar-add-trade" href="/journal.html?open=1" data-sidebar-add-trade data-tooltip="Add Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-label">Add Trade</span></a>
+        <a class="sidebar-broker-spotlight active" aria-current="page" href="/broker-integration.html" data-tooltip="Broker Integration"><span class="spotlight-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="nav-label">Broker Integration</span></a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <a href="/dashboard.html" data-tooltip="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg><span class="nav-label">Dashboard</span></a>
+        <a href="/analytics.html" data-tooltip="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg><span class="nav-label">Analytics</span></a>
+        <a href="/journal.html" data-tooltip="Journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg><span class="nav-label">Journal</span></a>
+        <a href="/playbook.html" data-tooltip="Playbook"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg><span class="nav-label">Playbook</span></a>
+        <a href="/risk-tools.html" data-tooltip="Risk Calculator"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg><span class="nav-label">Risk Calculator</span></a>
+        <a href="https://tvbacktest-6zctscjq.manus.space/" target="_blank" rel="noopener noreferrer" data-tooltip="Charting"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg><span class="nav-label">Charting</span></a>
+        <a href="/settings.html" data-tooltip="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span class="nav-label">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" data-user-avatar>T</span>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" data-user-name>Trader</div>
+              <div class="sidebar-user-email" data-user-email></div>
+            </div>
+          </div>
+          <button class="logout-link" data-logout data-tooltip="Sign out" type="button" aria-label="Sign out" title="Sign out"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 18L8.5 12l6-6"/></svg></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+
+    <main class="main-content broker-main bi-page">
+      <!-- 1. Compact Header -->
+      <header class="bi-header">
+        <div class="bi-header-copy">
+          <h1 class="bi-title">Broker Integration</h1>
+          <p class="bi-subtitle">Read-only connections &amp; imports — Trade Vera never executes orders.</p>
+        </div>
+        <div class="bi-header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+            <svg class="theme-icon theme-icon-sun" data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+            <svg class="theme-icon theme-icon-moon" data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.6 8.6 0 1 0 11.4 11.4Z"/></svg>
+            <span class="sr-only" data-theme-label>Dark</span>
+          </button>
+          <a class="btn bi-open-journal-btn" href="/journal.html">Open Journal</a>
+        </div>
+      </header>
+
+      <!-- 2. Primary Import Methods (Free & Default, Above the Fold on Mobile) -->
+      <section class="bi-methods" aria-label="Primary import methods">
+        <a class="bi-method-card is-primary" href="/import-trades.html">
+          <span class="bi-method-icon is-yellow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>
+          </span>
+          <span class="bi-method-body">
+            <span class="bi-method-title-row">
+              <strong>CSV Upload</strong>
+              <span class="bi-method-meta is-accent">Free · Recommended</span>
+            </span>
+            <span class="bi-method-desc">Open CSV Import Studio — supports 14 broker formats, MT4 &amp; MT5 reports</span>
+          </span>
+          <svg class="bi-method-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+
+        <a class="bi-method-card" href="/journal.html?open=1">
+          <span class="bi-method-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <span class="bi-method-body">
+            <span class="bi-method-title-row">
+              <strong>Manual Entry</strong>
+              <span class="bi-method-meta">Free</span>
+            </span>
+            <span class="bi-method-desc">Log a trade directly inside your Journal with notes &amp; screenshots</span>
+          </span>
+          <svg class="bi-method-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </section>
+
+      <!-- 3. Optional Live Sync Banner (Collapsible / Subtle) -->
+      <details class="bi-sync-details">
+        <summary class="bi-sync-summary">
+          <span class="bi-sync-summary-left">
+            <svg class="bi-sync-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="bi-sync-summary-text">
+              <strong>Optional live sync &amp; bridge connectors</strong>
+              <span>API/credential auto-sync is separate and never blocks free CSV or Manual workflows.</span>
+            </span>
+          </span>
+          <span class="bi-sync-toggle-label" aria-hidden="true">Details</span>
+        </summary>
+        <div class="bi-sync-details-body">
+          <div class="bi-vault-banner" id="discovery-security-banner" role="status">
+            Verifying vault and connector capabilities…
+          </div>
+          <div class="bi-sync-details-actions">
+            <span class="bi-vault-meta">Vault: <strong id="summary-vault-state">AES-256-GCM</strong></span>
+            <button class="btn bi-browse-btn" id="header-connect-btn" type="button">Browse directory</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Last Connect / Sync Inline Result Banner -->
+      <section id="broker-sync-result-banner" class="bi-card broker-sync-result-banner" hidden aria-live="polite"></section>
+
+      <!-- 4. Broker Directory -->
+      <section class="bi-card bi-directory" id="broker-discovery-section" aria-labelledby="discovery-title">
+        <div class="bi-directory-head">
+          <h2 class="bi-section-title" id="discovery-title">Broker Directory</h2>
+          <span class="bi-section-meta">File upload (free) or optional read-only connector</span>
+        </div>
+
+        <div class="broker-controls-bar bi-controls">
+          <div class="broker-search-wrap bi-search-wrap">
+            <svg class="broker-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="broker-search-input" class="broker-search-input bi-search-input" type="search" placeholder="Search broker" autocomplete="off" aria-label="Search broker"/>
+            <button id="broker-search-clear" class="broker-search-clear" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="broker-category-tabs bi-tabs" id="broker-category-tabs" role="tablist" aria-label="Broker platform categories">
+            <button class="filter-chip active" type="button" data-category="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-chip" type="button" data-category="api" role="tab" aria-selected="false">API-Native</button>
+            <button class="filter-chip" type="button" data-category="crypto" role="tab" aria-selected="false">Crypto</button>
+            <button class="filter-chip" type="button" data-category="forex_multi" role="tab" aria-selected="false">Forex &amp; Multi-Asset</button>
+            <button class="filter-chip" type="button" data-category="prop_cfd" role="tab" aria-selected="false">Prop &amp; CFD</button>
+            <button class="filter-chip" type="button" data-category="csv_only" role="tab" aria-selected="false">CSV Only</button>
+          </div>
+        </div>
+
+        <div id="broker-catalog-grid" class="broker-catalog-grid bi-catalog-grid"></div>
+
+        <div id="broker-search-empty" class="broker-search-empty bi-empty" hidden>
+          <p class="empty-state-title">No matching brokers or platforms</p>
+          <p class="empty-state-text" id="broker-search-empty-copy">Try another broker name, platform, or reset your filters.</p>
+          <button class="btn btn-secondary" id="broker-reset-filters-btn" type="button">Reset search &amp; filters</button>
+        </div>
+      </section>
+
+      <!-- 5. Compact Status Strip -->
+      <section class="bi-card bi-status-strip" aria-label="Integration status summary">
+        <div class="bi-status-item">
+          <span class="bi-status-label">Connected accounts</span>
+          <strong class="bi-status-val mono" id="summary-accounts-count">0</strong>
+        </div>
+        <div class="bi-status-item">
+          <span class="bi-status-label">Synced &amp; imported trades</span>
+          <strong class="bi-status-val mono" id="summary-imported-count">0</strong>
+        </div>
+        <div class="bi-status-item bi-status-item-wide">
+          <span class="bi-status-label">Last sync / import</span>
+          <strong class="bi-status-val mono" id="summary-last-sync">Never</strong>
+        </div>
+      </section>
+
+      <!-- Connected Accounts Section -->
+      <section class="bi-card bi-panel broker-section" id="connected-accounts-section" aria-labelledby="connected-accounts-title">
+        <div class="broker-section-head">
+          <div>
+            <h2 class="bi-section-title" id="connected-accounts-title">Connected Accounts</h2>
+            <p class="bi-section-sub">Monitor status, trigger incremental syncs, download your MT4/MT5 read-only EA, or revoke credentials anytime.</p>
+          </div>
+          <span class="broker-status-pill is-not-connected" id="connected-overall-pill">Not Connected</span>
+        </div>
+
+        <div id="connected-accounts-list" class="broker-accounts-list"></div>
+      </section>
+
+      <!-- Recent Sync & Import Activity -->
+      <section class="bi-card bi-panel broker-section" id="sync-activity-section" aria-labelledby="sync-activity-title">
+        <div class="broker-section-head">
+          <div>
+            <h2 class="bi-section-title" id="sync-activity-title">Recent Activity</h2>
+            <p class="bi-section-sub">Audit trail of API syncs, EA pushes, and verified CSV or report imports.</p>
+          </div>
+        </div>
+        <div id="sync-activity-list" class="broker-activity-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Guided Connection & File Import Modal -->
+  <div class="modal-overlay" id="broker-connect-modal" aria-hidden="true">
+    <div class="modal bi-modal broker-modal" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
+      <div class="modal-header">
+        <div class="broker-modal-title-wrap">
+          <div id="connect-modal-icon" class="broker-card-icon"></div>
+          <div>
+            <div class="page-eyebrow" id="connect-modal-eyebrow">Guided Connection</div>
+            <h3 id="connect-modal-title">Connect Broker</h3>
+          </div>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="broker-connect-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="broker-modal-method-tabs" id="connect-method-tabs" hidden>
+        <button class="filter-chip active" type="button" data-method-tab="connect">Connect Account</button>
+        <button class="filter-chip" type="button" data-method-tab="upload">File Upload (CSV / Report)</button>
+      </div>
+
+      <!-- Pane 1: Dynamic Provider Connect Form (API / OAuth / EA / Bridge) -->
+      <div id="connect-pane-connect" class="broker-modal-pane" hidden>
+        <div class="broker-guide-box" id="connect-guide-box"></div>
+
+        <!-- Optional cTrader OAuth Banner / Account Selector -->
+        <div id="ctrader-oauth-box" class="broker-oauth-box" hidden></div>
+
+        <!-- Optional MetaTrader mode toggle (Free Desktop EA vs External Bridge) -->
+        <div id="mt-mode-selector" class="broker-mt-mode-bar" hidden>
+          <button type="button" class="filter-chip active" data-mt-mode="ea">Desktop Read-Only EA (Free)</button>
+          <button type="button" class="filter-chip" data-mt-mode="bridge">External Cloud Bridge</button>
+        </div>
+
+        <form id="dynamic-connect-form" class="mt5-account-form" novalidate>
+          <div id="dynamic-connect-fields" class="broker-dynamic-fields"></div>
+
+          <div class="broker-sync-options-row" id="connect-autosync-row">
+            <label class="mt5-select-all">
+              <input type="checkbox" id="connect-autosync-toggle" checked/>
+              <span>Enable automatic background sync (read-only)</span>
+            </label>
+            <select id="connect-autosync-interval" class="broker-interval-select" aria-label="Auto sync interval">
+              <option value="5">Every 5 min</option>
+              <option value="15" selected>Every 15 min</option>
+              <option value="30">Every 30 min</option>
+              <option value="60">Every 60 min</option>
+            </select>
+          </div>
+
+          <p class="bi-dedupe-note">Encrypted over HTTPS with AES-256-GCM at rest. Re-syncing automatically skips duplicate trades without overwriting Journal edits.</p>
+
+          <div class="broker-form-actions">
+            <button class="btn btn-primary" id="dynamic-connect-submit" type="submit">Test &amp; Save Read-Only Key</button>
+          </div>
+        </form>
+
+        <!-- Post-Connect Result / EA Download Card -->
+        <div id="connect-post-success" class="broker-post-success" hidden></div>
+      </div>
+
+      <!-- Pane 2: File Upload (MT5 HTML/XML + Universal 14-Format CSV) + Review Stage -->
+      <div id="connect-pane-upload" class="broker-modal-pane" hidden>
+        <div class="broker-guide-box" id="upload-guide-box"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="upload-account-label">Account ID / Label <span>(optional)</span></label>
+            <input id="upload-account-label" type="text" maxlength="64" placeholder="Auto-detected or e.g. 50129482"/>
+          </div>
+          <div class="field">
+            <label for="upload-timezone">Report timestamp timezone</label>
+            <input id="upload-timezone" type="text" maxlength="64" placeholder="UTC"/>
+          </div>
+        </div>
+
+        <label class="file-picker mt5-file-picker" id="upload-dropzone">
+          <input id="upload-file-input" type="file" accept=".csv,.html,.htm,.xml,text/csv,text/html,application/xml,text/xml"/>
+          <span id="upload-file-label">Choose file (.csv, .html, .htm, .xml) or drag &amp; drop</span>
+        </label>
+
+        <div class="broker-upload-helper-row">
+          <span class="field-hint">Auto-detects 14 broker CSV formats + MT5 HTML/XML reports. Duplicates are skipped safely without overwriting Journal edits.</span>
+          <div class="broker-upload-btn-group">
+            <a class="btn btn-secondary mt5-mini-btn" id="open-csv-studio-link" href="/import-trades.html">Full CSV Studio →</a>
+            <button class="btn btn-secondary mt5-mini-btn" id="download-csv-template-btn" type="button">Download CSV template</button>
+          </div>
+        </div>
+
+        <div id="upload-review-stage" class="mt5-review-stage" hidden>
+          <div class="mt5-review-header">
+            <div>
+              <div class="page-eyebrow">Review before saving</div>
+              <div class="mt5-review-summary" id="upload-review-summary"></div>
+            </div>
+            <label class="mt5-select-all">
+              <input type="checkbox" id="upload-select-all" checked/>
+              <span>Select all new</span>
+            </label>
+          </div>
+          <div class="trade-table-wrap mt5-review-table-wrap">
+            <table class="trade-table mt5-review-table">
+              <thead>
+                <tr>
+                  <th>Import</th>
+                  <th>Ticket</th>
+                  <th>Pair</th>
+                  <th>Side</th>
+                  <th>Entry</th>
+                  <th>Exit</th>
+                  <th>Stop Loss</th>
+                  <th>Lots</th>
+                  <th>Fees/Swap</th>
+                  <th>Net P&amp;L</th>
+                  <th>Session</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="upload-review-body"></tbody>
+            </table>
+          </div>
+          <div class="mt5-commit-row">
+            <button class="btn btn-primary" id="upload-commit-btn" type="button">Import selected trades</button>
+            <button class="btn btn-secondary" id="upload-clear-btn" type="button">Clear preview</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 3: CSV-Only Honest Disclosure -->
+      <div id="connect-pane-csv-info" class="broker-modal-pane" hidden>
+        <div class="broker-guide-box" id="csv-info-guide-box"></div>
+        <div class="broker-planned-actions">
+          <button class="btn btn-primary" id="csv-info-switch-upload-btn" type="button">Upload CSV file now</button>
+          <a class="btn btn-secondary" id="csv-info-studio-link" href="/import-trades.html">Open CSV Import Studio →</a>
+          <button class="btn btn-secondary" type="button" data-close-modal="broker-connect-modal">Close</button>
+        </div>
+      </div>
+
+      <div class="field-error" id="connect-modal-error" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Account Management & Settings Modal -->
+  <div class="modal-overlay" id="account-manage-modal" aria-hidden="true">
+    <div class="modal bi-modal broker-modal" role="dialog" aria-modal="true" aria-labelledby="manage-modal-title">
+      <div class="modal-header">
+        <div class="broker-modal-title-wrap">
+          <div id="manage-modal-icon" class="broker-card-icon"></div>
+          <div>
+            <div class="page-eyebrow">Manage Connection</div>
+            <h3 id="manage-modal-title">Account Details</h3>
+          </div>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="account-manage-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="manage-modal-body" class="broker-manage-body"></div>
+      <div class="field-error" id="manage-modal-error" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Disconnect / Remove Confirmation Modal -->
+  <div class="modal-overlay" id="broker-confirm-modal" aria-hidden="true">
+    <div class="modal bi-modal broker-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <button class="icon-btn" type="button" data-close-modal="broker-confirm-modal" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="confirm-modal-message" class="broker-confirm-copy"></p>
+      <div class="broker-confirm-actions">
+        <button class="btn btn-secondary" type="button" data-close-modal="broker-confirm-modal">Cancel</button>
+        <button class="btn btn-primary" id="confirm-modal-submit" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/workspace.js" defer></script>
+  <script src="/pro-paywall.js" defer></script>
+  <script src="/broker-integration.js" defer></script>
+  <script src="/theme.js" defer></script>
+  <script src="/reminders.js" defer></script>
+</body>
+</html>

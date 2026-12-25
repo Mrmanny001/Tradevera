@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" data-theme-default="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="description" content="Trade Vera is a free trading journal for recording trades, reviewing P&amp;L, and seeing the patterns behind your decisions." />
+    <meta property="og:title" content="Trade Vera — A clearer trading journal for active traders" />
+    <meta property="og:description" content="Record your trades, review your results, and keep the context behind every decision in one place." />
+    <meta property="og:type" content="website" />
+    <title>Trade Vera — A clearer trading journal for active traders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high" />
+    <link rel="icon" href="/trade-vera-logo.webp" type="image/webp" />
+    <script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"light",t=null;try{t=localStorage.getItem(k)}catch(e){}r.dataset.theme=t||d}())</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/landing.css" />
+  </head>
+  <body class="landing-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Trade Vera home">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span>
+          <span class="brand-name">Trade Vera</span>
+        </a>
+        <div class="nav-mobile-right">
+          <a class="mobile-header-cta" href="/signup.html">Start free</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <div class="nav-dropdown" data-nav-dropdown>
+            <button class="nav-dropdown-trigger" type="button" data-dropdown-trigger aria-expanded="false" aria-controls="tools-dropdown-menu">
+              <span>Tools</span>
+              <svg class="nav-dropdown-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" id="tools-dropdown-menu" data-dropdown-menu hidden>
+              <a class="nav-dropdown-item" href="/tools.html#expectancy">
+                <strong>Expectancy calculator</strong>
+                <small>What each trade is worth</small>
+              </a>
+              <a class="nav-dropdown-item" href="/tools.html#breakeven">
+                <strong>Breakeven win rate</strong>
+                <small>The win rate you need</small>
+              </a>
+              <a class="nav-dropdown-item" href="/tools.html#risk-of-ruin">
+                <strong>Risk of ruin</strong>
+                <small>Odds of blowing the account</small>
+              </a>
+              <a class="nav-dropdown-item" href="/tools.html#profit-factor">
+                <strong>Profit factor</strong>
+                <small>Gross wins vs gross losses</small>
+              </a>
+              <div class="nav-dropdown-divider" role="separator"></div>
+              <a class="nav-dropdown-item" href="/tools.html#position-size">
+                <strong>Position size &amp; R:R</strong>
+                <small>Lot sizing and setup risk</small>
+              </a>
+            </div>
+          </div>
+          <a href="/pricing.html">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <div class="nav-mobile-appearance">
+            <span class="nav-appearance-label">Theme</span>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-icon theme-icon-sun" data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.6 8.6 0 1 0 11.4 11.4Z"/></svg><span class="sr-only" data-theme-label>Dark</span></button>
+          </div>
+          <div class="nav-mobile-cta-row">
+            <a class="nav-login" href="/login.html">Login</a>
+            <a class="button button-small" href="/signup.html">Start for free</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. Hero Command + Authentic Interactive Trade Vera App -->
+      <section class="lp-hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="lp-hero-head">
+            <p class="lp-kicker"><span class="lp-kicker-line" aria-hidden="true"></span><span class="lp-kicker-text">Trading Journal · Analytics · Prop Risk Engine</span></p>
+            <h1 id="hero-title" class="lp-hero-title">
+              <span class="lp-h1-mask"><span class="lp-h1-line lp-h1-line-1">Every trade recorded.</span></span>
+              <span class="lp-h1-mask"><em class="lp-h1-line lp-h1-line-2">Every edge revealed.</em></span>
+            </h1>
+            <p class="lp-hero-lede">Trade Vera unites your broker executions, P&amp;L calendar, before-and-after chart playbooks, voice notes, and USD or NGN position sizing inside one disciplined workspace.</p>
+            <div class="lp-hero-actions">
+              <a class="lp-btn-cta" href="/signup.html">Create your free account <span aria-hidden="true">↗</span></a>
+              <a class="lp-btn-ghost" href="#live-workspace">Explore live workspace <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="lp-hero-meta">
+              <span>Free during preview</span>
+              <span aria-hidden="true">·</span>
+              <span>USD ($) &amp; NGN (₦) Prop Support</span>
+              <span aria-hidden="true">·</span>
+              <span>MT5 Bridge &amp; Broker Sync</span>
+            </div>
+          </div>
+
+          <div class="lp-stage-wrap" id="live-workspace">
+            <div class="lp-stage-glow" aria-hidden="true"></div>
+            <div class="tv-app-window" id="hero-app-window" aria-label="Interactive Trade Vera dashboard preview">
+              <div class="tv-window-bar">
+                <div class="tv-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="tv-window-url">tradevera.app / dashboard</div>
+                <div class="tv-window-hint">Interactive preview — switch period, hover chart, click a day</div>
+              </div>
+
+              <div class="tv-app-shell">
+                <!-- Exact Trade Vera Sidebar -->
+                <aside class="tv-sidebar" aria-label="Trade Vera workspace sidebar">
+                  <div class="tv-sb-brand">
+                    <img src="/trade-vera-logo.webp" alt="" />
+                    <span>Trade Vera</span>
+                  </div>
+
+                  <div class="tv-sb-actions">
+                    <button class="tv-sb-add" type="button" data-hero-nav="journal">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                      <span>Add Trade</span>
+                    </button>
+                    <button class="tv-sb-broker" type="button" data-hero-nav="brokers">
+                      <span class="tv-sb-broker-badge" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                      </span>
+                      <span>Broker Integration</span>
+                    </button>
+                  </div>
+
+                  <nav class="tv-sb-nav" aria-label="Workspace views">
+                    <button class="tv-sb-item is-active" type="button" data-hero-nav="dashboard">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg>
+                      <span>Dashboard</span>
+                    </button>
+                    <button class="tv-sb-item" type="button" data-hero-nav="analytics">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg>
+                      <span>Analytics</span>
+                    </button>
+                    <button class="tv-sb-item" type="button" data-hero-nav="journal">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg>
+                      <span>Journal</span>
+                    </button>
+                    <button class="tv-sb-item" type="button" data-hero-nav="journal">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg>
+                      <span>Playbook</span>
+                    </button>
+                    <button class="tv-sb-item" type="button" data-hero-nav="risk">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg>
+                      <span>Risk Calculator</span>
+                    </button>
+                    <a class="tv-sb-item" href="/tools.html">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg>
+                      <span>Charting</span>
+                    </a>
+                    <a class="tv-sb-item" href="/pricing.html">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg>
+                      <span>Settings</span>
+                    </a>
+                  </nav>
+
+                  <div class="tv-sb-footer">
+                    <span class="tv-sb-avatar" aria-hidden="true">T</span>
+                    <div class="tv-sb-user">
+                      <strong>Trader</strong>
+                      <span>Basic plan · Active</span>
+                    </div>
+                  </div>
+                </aside>
+
+                <!-- Main Dashboard Screen -->
+                <div class="tv-workspace-main">
+                  <div class="tv-ws-top">
+                    <div>
+                      <div class="tv-ws-eyebrow">OVERVIEW</div>
+                      <h2>Welcome back</h2>
+                      <p>Your actual trade history, kept clear.</p>
+                    </div>
+                    <div class="tv-ws-actions">
+                      <button class="tv-ws-btn-sec" type="button" data-hero-nav="analytics">Analytics →</button>
+                      <a class="tv-ws-btn-pri" href="/signup.html">+ Log a trade</a>
+                    </div>
+                  </div>
+
+                  <div class="tv-kpi-row">
+                    <div class="tv-kpi-card">
+                      <span>Total R</span>
+                      <strong class="is-pos tabular" data-countup="14.85" data-prefix="+" data-suffix="R" data-decimals="2">+14.85R</strong>
+                      <small>24 closed trades</small>
+                    </div>
+                    <div class="tv-kpi-card">
+                      <span>Win rate</span>
+                      <strong class="tabular" data-countup="62.5" data-suffix="%" data-decimals="1">62.5%</strong>
+                      <small>15 wins · 9 losses</small>
+                    </div>
+                    <div class="tv-kpi-card">
+                      <span>Net P&amp;L</span>
+                      <strong class="is-pos tabular" data-countup="4820.5" data-prefix="+$" data-decimals="2">+$4,820.50</strong>
+                      <small>Realized closed P&amp;L</small>
+                    </div>
+                    <div class="tv-kpi-card">
+                      <span>Expectancy</span>
+                      <strong class="is-pos tabular" data-countup="0.46" data-prefix="+" data-suffix="R" data-decimals="2">+0.46R</strong>
+                      <small>Closed trades only</small>
+                    </div>
+                  </div>
+
+                  <div class="tv-dash-split">
+                    <section class="tv-panel" aria-label="Equity curve panel">
+                      <div class="tv-panel-head">
+                        <div>
+                          <h3>Equity curve</h3>
+                          <p id="hero-eq-subtitle">Realized equity across your closed trades</p>
+                        </div>
+                        <div class="tv-seg-group">
+                          <div class="tv-seg" role="tablist" aria-label="Equity period">
+                            <button type="button" data-hero-period="daily">Daily</button>
+                            <button type="button" data-hero-period="weekly">Weekly</button>
+                            <button type="button" class="is-active" data-hero-period="overall">Overall</button>
+                          </div>
+                          <div class="tv-seg" role="group" aria-label="Equity unit">
+                            <button type="button" class="is-active" data-hero-unit="usd">USD</button>
+                            <button type="button" data-hero-unit="r">R</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="tv-eq-stats">
+                        <div class="tv-eq-mini"><span>Period start</span><strong class="tabular" id="hero-eq-start">+$0.00</strong></div>
+                        <div class="tv-eq-mini"><span>Net result</span><strong class="tabular positive-text" id="hero-eq-end">+$4,820.50</strong></div>
+                        <div class="tv-eq-mini"><span>Peak high</span><strong class="tabular gold-text" id="hero-eq-peak">+$4,820.50</strong></div>
+                      </div>
+
+                      <div class="tv-chart-box">
+                        <div class="tv-chart-tooltip tabular" id="hero-eq-tooltip">Nov 14 · +$4,820.50</div>
+                        <svg class="tv-chart-svg" id="hero-eq-svg" viewBox="0 0 600 150" role="img" aria-label="Interactive equity curve">
+                          <defs>
+                            <linearGradient id="tvHeroAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#f2c230" stop-opacity="0.28" />
+                              <stop offset="100%" stop-color="#f2c230" stop-opacity="0" />
+                            </linearGradient>
+                          </defs>
+                          <path class="tv-chart-grid" d="M0 30H600M0 75H600M0 120H600" />
+                          <path id="hero-eq-area" fill="url(#tvHeroAreaGrad)" d="" />
+                          <path class="tv-chart-path" id="hero-eq-line" d="" />
+                          <line class="tv-chart-crosshair" id="hero-eq-crosshair" x1="590" x2="590" y1="0" y2="150" />
+                          <circle class="tv-chart-dot" id="hero-eq-dot" cx="590" cy="18" r="4.5" />
+                        </svg>
+                      </div>
+                    </section>
+
+                    <section class="tv-panel" aria-label="Most traded pairs">
+                      <div class="tv-panel-head">
+                        <div>
+                          <h3>Most traded</h3>
+                          <p>By number of logged trades</p>
+                        </div>
+                      </div>
+                      <div class="tv-pairs-list">
+                        <div class="tv-pair-row"><strong>XAUUSD</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:100%"></div></div><span class="tabular">10</span></div>
+                        <div class="tv-pair-row"><strong>USTEC</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:60%"></div></div><span class="tabular">6</span></div>
+                        <div class="tv-pair-row"><strong>EURUSD</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:50%"></div></div><span class="tabular">5</span></div>
+                        <div class="tv-pair-row"><strong>EURGBP</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:30%"></div></div><span class="tabular">3</span></div>
+                      </div>
+                    </section>
+                  </div>
+
+                  <div class="tv-cal-strip" aria-label="Trading calendar week summary">
+                    <div class="tv-cal-strip-head">
+                      <span>TRADING CALENDAR · NOV 2026</span>
+                      <span class="tabular" id="hero-cal-summary">Nov 12 · +$2,141.39 · 5 Trades · 3 Win · 2 Loss</span>
+                    </div>
+                    <div class="tv-cal-week">
+                      <button class="tv-cal-cell is-loss" type="button" data-cal-day="10" data-cal-summary="Nov 10 · -$471.40 · 10 Trades · 0 Win · 10 Loss">
+                        <span>Nov 10</span>
+                        <strong class="tabular">-$471.40</strong>
+                        <small>XAU · EURGBP</small>
+                      </button>
+                      <button class="tv-cal-cell is-win" type="button" data-cal-day="11" data-cal-summary="Nov 11 · +$618.20 · 3 Trades · 2 Win · 1 Loss">
+                        <span>Nov 11</span>
+                        <strong class="tabular">+$618.20</strong>
+                        <small>EURUSD · XAU</small>
+                      </button>
+                      <button class="tv-cal-cell is-win is-selected" type="button" data-cal-day="12" data-cal-summary="Nov 12 · +$2,141.39 · 5 Trades · 3 Win · 2 Loss">
+                        <span>Nov 12</span>
+                        <strong class="tabular">+$2,141.39</strong>
+                        <small>XAU · USTEC · EUR</small>
+                      </button>
+                      <button class="tv-cal-cell is-win" type="button" data-cal-day="13" data-cal-summary="Nov 13 · +$890.00 · 3 Trades · 2 Win · 1 Loss">
+                        <span>Nov 13</span>
+                        <strong class="tabular">+$890.00</strong>
+                        <small>USTEC · XAU</small>
+                      </button>
+                      <button class="tv-cal-cell is-win" type="button" data-cal-day="14" data-cal-summary="Nov 14 · +$1,642.30 · 4 Trades · 3 Win · 1 Loss">
+                        <span>Nov 14</span>
+                        <strong class="tabular">+$1,642.30</strong>
+                        <small>XAUUSD · EURUSD</small>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Supported Brokers & Terminals Marquee -->
+      <section class="lp-brokers-strip" aria-label="Supported brokers and trading platforms">
+        <div class="lp-brokers-label">Direct sync &amp; verified broker history imports</div>
+        <div class="lp-marquee">
+          <div class="lp-marquee-group">
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--framed" src="/logos/metatrader5.jpg" alt="" width="24" height="24" decoding="async" />MetaTrader 5</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo" src="/logos/exness.png" alt="" width="24" height="24" decoding="async" />Exness</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-logo-invert-dark" src="/logos/ftmo.png" alt="" width="24" height="24" decoding="async" />FTMO</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--wide lp-logo-light-only" src="/logos/icmarkets-light.png" alt="" width="125" height="50" decoding="async" /><img class="lp-broker-logo lp-broker-logo--wide lp-logo-dark-only" src="/logos/icmarkets-dark.png" alt="" width="125" height="50" decoding="async" />IC Markets</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo" src="/logos/pepperstone.png" alt="" width="24" height="24" decoding="async" />Pepperstone</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo" src="/logos/eightcap.png" alt="" width="24" height="24" decoding="async" />Eightcap</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--dark-ring" src="/logos/xm.png" alt="" width="24" height="24" decoding="async" />XM</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--framed" src="/logos/ctrader.jpg" alt="" width="24" height="24" decoding="async" />cTrader</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--contain lp-logo-invert-dark" src="/logos/tradingview.svg" alt="" width="24" height="24" decoding="async" />TradingView</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--contain" src="/logos/binance.svg" alt="" width="24" height="24" decoding="async" />Binance</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--framed" src="/trade-vera-logo.webp" alt="" width="24" height="24" decoding="async" />Trade Vera CSV</span>
+          </div>
+          <div class="lp-marquee-group" aria-hidden="true">
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--framed" src="/logos/metatrader5.jpg" alt="" width="24" height="24" decoding="async" />MetaTrader 5</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo" src="/logos/exness.png" alt="" width="24" height="24" decoding="async" />Exness</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-logo-invert-dark" src="/logos/ftmo.png" alt="" width="24" height="24" decoding="async" />FTMO</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--wide lp-logo-light-only" src="/logos/icmarkets-light.png" alt="" width="125" height="50" decoding="async" /><img class="lp-broker-logo lp-broker-logo--wide lp-logo-dark-only" src="/logos/icmarkets-dark.png" alt="" width="125" height="50" decoding="async" />IC Markets</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo" src="/logos/pepperstone.png" alt="" width="24" height="24" decoding="async" />Pepperstone</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo" src="/logos/eightcap.png" alt="" width="24" height="24" decoding="async" />Eightcap</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--dark-ring" src="/logos/xm.png" alt="" width="24" height="24" decoding="async" />XM</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--framed" src="/logos/ctrader.jpg" alt="" width="24" height="24" decoding="async" />cTrader</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--contain lp-logo-invert-dark" src="/logos/tradingview.svg" alt="" width="24" height="24" decoding="async" />TradingView</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--contain" src="/logos/binance.svg" alt="" width="24" height="24" decoding="async" />Binance</span>
+            <span class="lp-broker-chip"><img class="lp-broker-logo lp-broker-logo--framed" src="/trade-vera-logo.webp" alt="" width="24" height="24" decoding="async" />Trade Vera CSV</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Asymmetric Bento Feature Architecture -->
+      <section class="lp-bento-sec" id="features" aria-labelledby="bento-title">
+        <div class="container">
+          <div class="lp-sec-head">
+            <p class="lp-kicker"><span class="lp-kicker-line" aria-hidden="true"></span>Designed for honest execution review</p>
+            <h2 id="bento-title">Built around what actually improves a trader.</h2>
+            <p>Every panel inside Trade Vera solves a real review bottleneck—from per-day trade breakdowns to instant Nigerian Naira prop firm sizing.</p>
+          </div>
+
+          <div class="lp-bento-grid">
+            <!-- Bento Card 1 (2 cols): Real Day Detail Breakdown -->
+            <article class="lp-bento-card lp-span-2">
+              <div class="lp-day-preview">
+                <div class="lp-day-top">
+                  <strong class="tabular">+$2,141.39</strong>
+                  <span class="tabular">November 12, 2026 · 5 Trades · 3 Win · 2 Loss</span>
+                </div>
+                <div class="lp-day-stats">
+                  <div><span>Win Rate</span><b class="positive-text tabular">60.00%</b></div>
+                  <div><span>Best Trade</span><b class="positive-text tabular">+$1,630.02</b></div>
+                  <div><span>Worst Trade</span><b class="negative-text tabular">-$45.50</b></div>
+                  <div><span>Avg. Trade</span><b class="positive-text tabular">+$428.28</b></div>
+                </div>
+                <div class="lp-day-symbols">
+                  <div class="lp-day-sym-row"><span>USTEC</span><span class="tabular">2 Trades</span><b class="negative-text tabular">-$48.42</b></div>
+                  <div class="lp-day-sym-row"><span>XAUUSD</span><span class="tabular">2 Trades</span><b class="positive-text tabular">+$1,971.41</b></div>
+                  <div class="lp-day-sym-row"><span>EURUSD</span><span class="tabular">1 Trade</span><b class="positive-text tabular">+$218.40</b></div>
+                </div>
+              </div>
+              <div class="lp-bento-copy">
+                <span class="lp-kicker">01 / Daily P&amp;L Inspector</span>
+                <h3>Click any day to open every trade behind the result.</h3>
+                <p>See win rate, best and worst fills, instrument totals, and timestamped execution rows in one slide-over drawer—zero spreadsheet sorting.</p>
+              </div>
+            </article>
+
+            <!-- Bento Card 2 (1 col): Voice-to-Text Execution Notes -->
+            <article class="lp-bento-card">
+              <div class="lp-voice-preview">
+                <p class="lp-voice-quote">“Held through the London retest on XAUUSD instead of cutting early. Execution matched the morning plan.”</p>
+                <div class="lp-voice-bar">
+                  <div class="lp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="lp-mic-chip">Voice-to-Text</span>
+                </div>
+              </div>
+              <div class="lp-bento-copy">
+                <span class="lp-kicker">02 / Decision Capture</span>
+                <h3>Speak your trade notes right after the close.</h3>
+                <p>Record setup logic, emotion, and discipline directly inside the Journal drawer with hands-free dictation.</p>
+              </div>
+            </article>
+
+            <!-- Bento Card 3 (1 col): Playbook Before/After -->
+            <article class="lp-bento-card">
+              <div class="lp-pb-box">
+                <div class="lp-pb-head">
+                  <span id="bento-pb-label">Before entry · London sweep</span>
+                  <div class="tv-seg" role="group" aria-label="Before and after chart toggle">
+                    <button type="button" class="is-active" data-pb-view="before">Before</button>
+                    <button type="button" data-pb-view="after">After</button>
+                  </div>
+                </div>
+                <svg class="lp-pb-chart" viewBox="0 0 280 96" role="img" aria-label="Before and after chart markup">
+                  <path stroke="rgba(128,128,128,0.18)" stroke-dasharray="3 3" d="M0 58H280M0 24H280" />
+                  <path id="pb-path-before" d="M12 72 L48 64 L82 69 L116 54 L148 59" fill="none" stroke="#f2c230" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transition: opacity 0.2s ease;" />
+                  <path id="pb-path-after" d="M148 59 L182 40 L218 46 L264 18" fill="none" stroke="#35d48b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.18; transition: opacity 0.2s ease;" />
+                </svg>
+              </div>
+              <div class="lp-bento-copy">
+                <span class="lp-kicker">03 / Playbook Evidence</span>
+                <h3>Keep Before &amp; After charts beside the numbers.</h3>
+                <p>Attach pre-trade markup and post-exit outcomes so you can audit entries without guessing from memory.</p>
+              </div>
+            </article>
+
+            <!-- Bento Card 4 (2 cols): USD & NGN Position Sizing -->
+            <article class="lp-bento-card lp-span-2">
+              <div class="lp-pb-box">
+                <div class="lp-pb-head">
+                  <span>Prop Firm &amp; Retail Risk Sizing · XAUUSD · 15 pip Stop</span>
+                  <div class="tv-seg" role="group" aria-label="Select calculator currency">
+                    <button type="button" class="is-active" data-bento-curr="USD">USD ($)</button>
+                    <button type="button" data-bento-curr="NGN">NGN (₦)</button>
+                  </div>
+                </div>
+                <div class="lp-risk-preview">
+                  <div class="lp-risk-stat"><span>Account Balance</span><strong class="tabular" id="bento-risk-balance">$50,000</strong></div>
+                  <div class="lp-risk-stat"><span>Max Risk Per Trade</span><strong class="tabular gold-text" id="bento-risk-amt">$500 (1%)</strong></div>
+                  <div class="lp-risk-stat"><span>Recommended Lot Size</span><strong class="tabular positive-text" id="bento-risk-lots">1.00 lots</strong></div>
+                </div>
+              </div>
+              <div class="lp-bento-copy">
+                <span class="lp-kicker">04 / Dual-Currency Risk Calculator</span>
+                <h3>Size Naira &amp; Dollar accounts directly before clicking buy or sell.</h3>
+                <p>Switch seamlessly between USD ($) and Nigerian Naira (₦) prop balances without manual exchange math.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Full 5-Screen Interactive Workspace Showcase -->
+      <section class="lp-showcase-sec" id="showcase" aria-labelledby="showcase-title">
+        <div class="container">
+          <div class="lp-sec-head">
+            <p class="lp-kicker"><span class="lp-kicker-line" aria-hidden="true"></span>Inside the real workspace</p>
+            <h2 id="showcase-title">Five specialized views. One consistent record.</h2>
+          </div>
+
+          <div class="lp-showcase-tabs" role="tablist" aria-label="Trade Vera workspace screens">
+            <button class="lp-sc-tab is-active" type="button" role="tab" aria-selected="true" data-sc-tab="dashboard">Dashboard &amp; Calendar <span>01</span></button>
+            <button class="lp-sc-tab" type="button" role="tab" aria-selected="false" data-sc-tab="analytics">Trading Analytics <span>02</span></button>
+            <button class="lp-sc-tab" type="button" role="tab" aria-selected="false" data-sc-tab="journal">Trade Journal <span>03</span></button>
+            <button class="lp-sc-tab" type="button" role="tab" aria-selected="false" data-sc-tab="risk">Risk Calculator <span>04</span></button>
+            <button class="lp-sc-tab" type="button" role="tab" aria-selected="false" data-sc-tab="brokers">Broker Integration <span>05</span></button>
+          </div>
+
+          <div class="lp-sc-caption">
+            <span id="sc-caption-text">Daily P&amp;L calendar, pair frequencies, and closed equity progression inside one overview.</span>
+            <a href="/signup.html" class="gold-text" style="font-weight:700;font-size:0.82rem;">Try it in the app ↗</a>
+          </div>
+
+          <div class="lp-sc-frame">
+            <div class="lp-sc-chrome">
+              <div class="tv-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="lp-sc-route" id="sc-route-url">tradevera.app / calendar</div>
+              <a class="lp-sc-add-cta" href="/signup.html">+ Add Trade</a>
+            </div>
+
+            <!-- Panel 1: Dashboard & Calendar -->
+            <div class="lp-sc-panel" data-sc-panel="dashboard">
+              <div class="sc-panel-body">
+                <div class="tv-ws-top">
+                  <div>
+                    <div class="tv-ws-eyebrow">DAILY RECORD</div>
+                    <h2>Trading calendar · Nov 2026</h2>
+                  </div>
+                  <div class="sc-cal-summary" aria-label="Monthly trading summary">
+                    <div class="sc-cal-stat"><span>Month P&amp;L</span><strong class="positive-text tabular">+$4,820.50</strong></div>
+                    <div class="sc-cal-stat"><span>Green Days</span><strong class="tabular">6 / 8</strong></div>
+                    <div class="sc-cal-stat"><span>Executions</span><strong class="tabular">24</strong></div>
+                  </div>
+                </div>
+                <div class="sc-cal-grid">
+                  <div class="sc-cal-hd">MON</div><div class="sc-cal-hd">TUE</div><div class="sc-cal-hd">WED</div><div class="sc-cal-hd">THU</div><div class="sc-cal-hd">FRI</div><div class="sc-cal-hd is-week-hd">WEEK</div>
+
+                  <button type="button" class="sc-cal-box is-flat" data-sc-cal-day data-sc-cal-info="Mon Nov 2 · No setups met plan criteria · $0.00 (0 trades)"><span>Nov 2</span><b class="tabular">$0</b><small>No trades</small></button>
+                  <button type="button" class="sc-cal-box is-win" data-sc-cal-day data-sc-cal-info="Tue Nov 3 · +$410.00 across 2 trades · London EURUSD long"><span>Nov 3</span><b class="tabular">+$410</b><small>2 trades</small></button>
+                  <button type="button" class="sc-cal-box is-win" data-sc-cal-day data-sc-cal-info="Wed Nov 4 · +$620.00 across 3 trades · NY XAUUSD breakout"><span>Nov 4</span><b class="tabular">+$620</b><small>3 trades</small></button>
+                  <button type="button" class="sc-cal-box is-flat" data-sc-cal-day data-sc-cal-info="Thu Nov 5 · Market holiday patience · $0.00 (0 trades)"><span>Nov 5</span><b class="tabular">$0</b><small>No trades</small></button>
+                  <button type="button" class="sc-cal-box is-loss" data-sc-cal-day data-sc-cal-info="Fri Nov 6 · -$140.00 across 1 trade · Stopped at -0.5R"><span>Nov 6</span><b class="tabular">-$140</b><small>1 trade</small></button>
+                  <div class="sc-cal-box is-week is-win"><span>WK 1</span><b class="tabular">+$890</b><small>6 trades</small></div>
+
+                  <button type="button" class="sc-cal-box is-loss" data-sc-cal-day data-sc-cal-info="Mon Nov 9 · -$471.00 across 4 trades · Daily loss guard held"><span>Nov 9</span><b class="tabular">-$471</b><small>4 trades</small></button>
+                  <button type="button" class="sc-cal-box is-win" data-sc-cal-day data-sc-cal-info="Tue Nov 10 · +$618.00 across 3 trades · London sweep reversal"><span>Nov 10</span><b class="tabular">+$618</b><small>3 trades</small></button>
+                  <button type="button" class="sc-cal-box is-win is-selected" data-sc-cal-day data-sc-cal-info="Wed Nov 11 · +$2,141.00 across 5 trades · Best session (XAUUSD)"><span>Nov 11</span><b class="tabular">+$2,141</b><small>5 trades</small></button>
+                  <button type="button" class="sc-cal-box is-win" data-sc-cal-day data-sc-cal-info="Thu Nov 12 · +$890.00 across 3 trades · Clean NY continuation"><span>Nov 12</span><b class="tabular">+$890</b><small>3 trades</small></button>
+                  <button type="button" class="sc-cal-box is-win" data-sc-cal-day data-sc-cal-info="Fri Nov 13 · +$752.50 across 3 trades · Early trim before close"><span>Nov 13</span><b class="tabular">+$752.50</b><small>3 trades</small></button>
+                  <div class="sc-cal-box is-week is-win"><span>WK 2</span><b class="tabular">+$3,930.50</b><small>18 trades</small></div>
+                </div>
+                <div class="sc-cal-foot">
+                  <span id="sc-cal-detail">Wed Nov 11 · +$2,141.00 across 5 trades · Best session (XAUUSD)</span>
+                  <span class="sc-cal-hint">Click any trading day to inspect</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Trading Analytics -->
+            <div class="lp-sc-panel" data-sc-panel="analytics" hidden>
+              <div class="sc-panel-body">
+                <div class="tv-ws-top">
+                  <div>
+                    <div class="tv-ws-eyebrow">TRADING ANALYTICS</div>
+                    <h2>Edge &amp; drawdown diagnostics</h2>
+                    <p>Break down P&amp;L by session, instrument, holding time, and setup quality.</p>
+                  </div>
+                </div>
+                <div class="tv-kpi-row">
+                  <div class="tv-kpi-card"><span>Profit Factor</span><strong class="is-pos tabular">2.48</strong><small>Gross win / gross loss</small></div>
+                  <div class="tv-kpi-card"><span>Max Drawdown</span><strong class="is-neg tabular">-$612.40</strong><small>−1.8% peak depth</small></div>
+                  <div class="tv-kpi-card"><span>Average Win</span><strong class="is-pos tabular">+$538.90</strong><small>vs -$198.20 avg loss</small></div>
+                  <div class="tv-kpi-card"><span>Best Session</span><strong class="tabular">London</strong><small>+$2,840.20 net</small></div>
+                </div>
+                <div class="sc-grid-2" style="margin-top:0.75rem;">
+                  <div class="tv-panel">
+                    <div class="tv-panel-head"><div><h3>Session P&amp;L breakdown</h3><p>Closed results by market session</p></div></div>
+                    <div class="tv-pairs-list">
+                      <div class="tv-pair-row"><strong>London</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:92%"></div></div><span class="positive-text tabular">+$2.8k</span></div>
+                      <div class="tv-pair-row"><strong>New York</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:68%"></div></div><span class="positive-text tabular">+$1.9k</span></div>
+                      <div class="tv-pair-row"><strong>Tokyo</strong><div class="tv-pair-track"><div class="tv-pair-fill" style="width:18%"></div></div><span class="negative-text tabular">-$180</span></div>
+                    </div>
+                  </div>
+                  <div class="tv-panel">
+                    <div class="tv-panel-head"><div><h3>Execution streak &amp; hold</h3><p>Discipline benchmarks</p></div></div>
+                    <div class="lp-day-symbols" style="margin-top:0.7rem;border-top:0;padding-top:0;">
+                      <div class="lp-day-sym-row"><span>Win Streak</span><span>Max consecutive</span><b class="positive-text tabular">5 Trades</b></div>
+                      <div class="lp-day-sym-row"><span>Avg Hold</span><span>Winning trades</span><b class="tabular">1h 42m</b></div>
+                      <div class="lp-day-sym-row"><span>Short / Long</span><span>Directional edge</span><b class="positive-text tabular">64% / 60%</b></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Trade Journal -->
+            <div class="lp-sc-panel" data-sc-panel="journal" hidden>
+              <div class="sc-panel-body">
+                <div class="tv-ws-top">
+                  <div>
+                    <div class="tv-ws-eyebrow">TRADE JOURNAL</div>
+                    <h2>Structured executions &amp; media</h2>
+                    <p>Pips or price mode, voice notes, playbook tags, and Before/After chart snapshots.</p>
+                  </div>
+                  <div class="tv-ws-actions">
+                    <a class="tv-ws-btn-pri" href="/signup.html">+ Log a trade</a>
+                  </div>
+                </div>
+                <div class="tv-panel" style="margin-top:0.9rem;overflow-x:auto;">
+                  <table class="sc-journal-table">
+                    <thead>
+                      <tr><th>Time</th><th>Instrument</th><th>Direction</th><th>Lots</th><th>Outcome</th><th>Playbook</th><th>Net P&amp;L</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="tabular">13:51</td><td><strong>XAUUSD</strong></td><td>Sell</td><td class="tabular">0.10</td><td><span class="sc-badge win">WIN</span></td><td><span class="sc-badge media">Before / After</span></td><td class="positive-text tabular">+$1,630.02</td></tr>
+                      <tr><td class="tabular">13:46</td><td><strong>XAUUSD</strong></td><td>Sell</td><td class="tabular">0.10</td><td><span class="sc-badge win">WIN</span></td><td><span class="sc-badge media">Voice Note</span></td><td class="positive-text tabular">+$341.39</td></tr>
+                      <tr><td class="tabular">14:37</td><td><strong>USTEC</strong></td><td>Sell</td><td class="tabular">1.30</td><td><span class="sc-badge loss">LOSS</span></td><td><span class="sc-badge media">Before / After</span></td><td class="negative-text tabular">-$45.50</td></tr>
+                      <tr><td class="tabular">15:15</td><td><strong>EURUSD</strong></td><td>Sell</td><td class="tabular">0.70</td><td><span class="sc-badge win">WIN</span></td><td><span class="sc-badge media">Voice Note</span></td><td class="positive-text tabular">+$218.40</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Risk Calculator (USD & NGN) -->
+            <div class="lp-sc-panel" data-sc-panel="risk" hidden>
+              <div class="sc-panel-body">
+                <div class="tv-ws-top">
+                  <div>
+                    <div class="tv-ws-eyebrow">POSITION SIZING</div>
+                    <h2>Risk Calculator · USD ($) &amp; NGN (₦)</h2>
+                    <p>Switch currencies natively for Dollar or Naira-denominated prop firm challenges.</p>
+                  </div>
+                  <div class="tv-seg" role="group" aria-label="Showcase risk currency toggle">
+                    <button type="button" class="is-active" data-sc-curr="USD">USD ($)</button>
+                    <button type="button" data-sc-curr="NGN">NGN (₦)</button>
+                  </div>
+                </div>
+                <div class="tv-kpi-row" style="margin-top:1rem;">
+                  <div class="tv-kpi-card"><span>Account Balance</span><strong class="tabular" id="sc-risk-bal">$25,000.00</strong><small>1.0% risk per trade</small></div>
+                  <div class="tv-kpi-card"><span>Risk Amount</span><strong class="gold-text tabular" id="sc-risk-out">$250.00</strong><small>10 pip stop loss (EURUSD)</small></div>
+                  <div class="tv-kpi-card"><span>Recommended Size</span><strong class="is-pos tabular" id="sc-risk-lot">0.50 lots</strong><small>Precision lot rounding</small></div>
+                  <div class="tv-kpi-card"><span>3R Target Profit</span><strong class="is-pos tabular" id="sc-risk-profit">+$750.00</strong><small>At 3.0R take-profit</small></div>
+                </div>
+                <div class="sc-cal-foot" style="margin-top:0.85rem;">
+                  <span>Instrument: EURUSD · Stop Distance: 10.0 pips · Risk Cap: 1.0%</span>
+                  <span class="sc-cal-hint">Live USD / NGN conversion built in</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5: Broker Integration -->
+            <div class="lp-sc-panel" data-sc-panel="brokers" hidden>
+              <div class="sc-panel-body">
+                <div class="tv-ws-top">
+                  <div>
+                    <div class="tv-ws-eyebrow">BROKER CONNECTIONS</div>
+                    <h2>Automated terminal &amp; broker sync</h2>
+                    <p>Connect MetaTrader 5 directly or import verified statements from major prop firms and exchanges.</p>
+                  </div>
+                </div>
+                <div class="sc-broker-grid">
+                  <div class="sc-broker-card"><img class="sc-broker-logo lp-broker-logo--framed" src="/logos/metatrader5.jpg" alt="MetaTrader 5" width="30" height="30" decoding="async" /><div><strong>MetaTrader 5</strong><small class="positive-text">Live Terminal Bridge</small></div></div>
+                  <div class="sc-broker-card"><img class="sc-broker-logo" src="/logos/exness.png" alt="Exness" width="30" height="30" decoding="async" /><div><strong>Exness</strong><small>Auto-Sync · MT4 / MT5</small></div></div>
+                  <div class="sc-broker-card"><img class="sc-broker-logo lp-logo-invert-dark" src="/logos/ftmo.png" alt="FTMO" width="30" height="30" decoding="async" /><div><strong>FTMO</strong><small>Prop Account Sync</small></div></div>
+                  <div class="sc-broker-card"><img class="sc-broker-logo sc-broker-logo--wide lp-logo-light-only" src="/logos/icmarkets-light.png" alt="IC Markets" width="125" height="50" decoding="async" /><img class="sc-broker-logo sc-broker-logo--wide lp-logo-dark-only" src="/logos/icmarkets-dark.png" alt="IC Markets" width="125" height="50" decoding="async" /><div><strong>IC Markets</strong><small>Raw Spread Sync</small></div></div>
+                  <div class="sc-broker-card"><img class="sc-broker-logo" src="/logos/pepperstone.png" alt="Pepperstone" width="30" height="30" decoding="async" /><div><strong>Pepperstone</strong><small>cTrader &amp; MT5</small></div></div>
+                  <div class="sc-broker-card"><img class="sc-broker-logo" src="/logos/eightcap.png" alt="Eightcap" width="30" height="30" decoding="async" /><div><strong>Eightcap</strong><small>Statement &amp; Live Sync</small></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Three-Step Execution Loop -->
+      <section class="lp-workflow-sec" id="workflow" aria-labelledby="workflow-title">
+        <div class="container">
+          <div class="lp-sec-head">
+            <p class="lp-kicker"><span class="lp-kicker-line" aria-hidden="true"></span>The review loop</p>
+            <h2 id="workflow-title">A practical rhythm for every session.</h2>
+          </div>
+          <div class="lp-steps-grid">
+            <article class="lp-step-card">
+              <span class="lp-step-num">01 / CAPTURE</span>
+              <h3>Connect or log in seconds</h3>
+              <p>Sync executions through your broker bridge or log price/pips, setup tag, voice reflection, and charts before the context fades.</p>
+            </article>
+            <article class="lp-step-card">
+              <span class="lp-step-num">02 / DIAGNOSE</span>
+              <h3>Spot what actually pays</h3>
+              <p>Compare win rate, profit factor, session heatmaps, and daily P&amp;L drawers to see which setups generate real expectancy.</p>
+            </article>
+            <article class="lp-step-card">
+              <span class="lp-step-num">03 / EXECUTE</span>
+              <h3>Size risk with precision</h3>
+              <p>Use the built-in USD ($) and NGN (₦) Risk Calculator before every entry so no single loss ever threatens your account.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Pricing Bridge -->
+      <section class="lp-pricing-bridge" aria-labelledby="pricing-title">
+        <div class="container">
+          <div class="lp-bridge-card">
+            <div>
+              <p class="lp-kicker"><span class="lp-kicker-line" aria-hidden="true"></span>Transparent preview</p>
+              <h2 id="pricing-title">Start free with the full core workspace.</h2>
+              <p>Record trades, run USD and NGN risk calculations, explore Analytics, and review Playbook screenshots without paywall friction during preview.</p>
+            </div>
+            <a class="lp-btn-cta" href="/pricing.html">See what is included <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="lp-faq-sec" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <div class="section-intro reveal">
+            <p class="lp-kicker"><span class="lp-kicker-line" aria-hidden="true"></span>Questions</p>
+            <h2 id="faq-title">Useful answers before you start.</h2>
+            <p>Everything you need to know about Trade Vera accounts, supported brokers, and USD/NGN calculators.</p>
+          </div>
+          <div class="faq-list reveal reveal-delay-1">
+            <details><summary>What is Trade Vera?<span>+</span></summary><p>Trade Vera is a web-based trading journal, analytics suite, and risk calculator built for active forex, metals, indices, and crypto traders.</p></details>
+            <details><summary>Does Trade Vera support Nigerian Naira (NGN) prop firm accounts?<span>+</span></summary><p>Yes. The Risk Calculator lets you switch directly between USD ($) and NGN (₦) balances so Nigerian prop traders can compute exact lot sizes without manual FX math.</p></details>
+            <details><summary>Can I connect MetaTrader 5 or import broker history?<span>+</span></summary><p>Yes. Inside Broker Integration you can link MT5 terminals or upload verified statements from Exness, FTMO, IC Markets, Pepperstone, Eightcap, XM, and more.</p></details>
+            <details><summary>Does Trade Vera guarantee trading results?<span>+</span></summary><p>No. Trade Vera helps you record, organize, and audit your execution history. It never promises profitability or financial outcomes.</p></details>
+            <details><summary>How do I start?<span>+</span></summary><p>Click “Create your free account” to sign up in seconds, or open the free Trading Tools from the navigation menu right away.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Final High-Contrast Gold Banner -->
+      <section class="final-cta section-pad" aria-labelledby="cta-title">
+        <div class="container final-cta-inner reveal">
+          <p class="lp-kicker">THE NEXT REVIEW</p>
+          <h2 id="cta-title">Give your trading history something better than memory.</h2>
+          <p>Create your free account and keep your next execution, P&amp;L breakdown, and lesson inside one focused journal.</p>
+          <a class="lp-cta-dark" href="/signup.html">Create your free account <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="legal">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#top"><span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="brand-name">Trade Vera</span></a>
+          <p>Your trades, results, and lessons in one place.</p>
+        </div>
+        <div class="footer-links">
+          <div><span class="footer-heading">Product</span><a href="#features">Features</a><a href="#showcase">Workspace</a><a href="/tools.html">Trading tools</a><a href="/pricing.html">Pricing</a></div>
+          <div><span class="footer-heading">Resources</span><a href="#faq">FAQ</a><a href="/third-party-notices.html">Third-party notices</a><a href="/login.html">Login</a><a href="/signup.html">Create account</a></div>
+          <div><span class="footer-heading">Legal</span><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#legal">Product note</a></div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Trade Vera</span>
+        <span id="privacy">Privacy and terms pages can be connected here when finalized.</span>
+        <span id="terms">Not financial advice. Trade Vera does not guarantee trading outcomes.</span>
+      </div>
+    </footer>
+
+    <script src="/theme.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/landing.js" defer></script>
+  </body>
+</html>

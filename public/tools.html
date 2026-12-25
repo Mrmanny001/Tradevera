@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" data-theme-default="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0a0b0d"/>
+  <meta name="description" content="Free trading calculators by Trade Vera: expectancy, breakeven win rate, risk of ruin, profit factor, and position sizing."/>
+  <meta property="og:title" content="Trading Tools — Trade Vera"/>
+  <meta property="og:description" content="Calculate trade expectancy, breakeven win rate, risk of ruin, profit factor, and position size before placing the trade."/>
+  <meta property="og:type" content="website"/>
+  <title>Trading Tools — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high"/>
+  <link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/>
+  <script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"light",t=null;try{t=localStorage.getItem(k)}catch(e){}r.dataset.theme=t||d}())</script>
+  <link rel="stylesheet" href="/styles.css"/>
+  <link rel="stylesheet" href="/tools.css"/>
+</head>
+<body class="tools-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Trade Vera home">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span>
+        <span class="brand-name">Trade Vera</span>
+      </a>
+      <div class="nav-mobile-right">
+        <a class="mobile-header-cta" href="/signup.html">Start free</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="/#features">Features</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button class="nav-dropdown-trigger is-active" type="button" data-dropdown-trigger aria-expanded="false" aria-controls="tools-dropdown-menu">
+            <span>Tools</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="tools-dropdown-menu" data-dropdown-menu hidden>
+            <a class="nav-dropdown-item" href="/tools.html#expectancy" data-tool-link="expectancy">
+              <strong>Expectancy calculator</strong>
+              <small>What each trade is worth</small>
+            </a>
+            <a class="nav-dropdown-item" href="/tools.html#breakeven" data-tool-link="breakeven">
+              <strong>Breakeven win rate</strong>
+              <small>The win rate you need</small>
+            </a>
+            <a class="nav-dropdown-item" href="/tools.html#risk-of-ruin" data-tool-link="risk-of-ruin">
+              <strong>Risk of ruin</strong>
+              <small>Odds of blowing the account</small>
+            </a>
+            <a class="nav-dropdown-item" href="/tools.html#profit-factor" data-tool-link="profit-factor">
+              <strong>Profit factor</strong>
+              <small>Gross wins vs gross losses</small>
+            </a>
+            <div class="nav-dropdown-divider" role="separator"></div>
+            <a class="nav-dropdown-item" href="/tools.html#position-size" data-tool-link="position-size">
+              <strong>Position size &amp; R:R</strong>
+              <small>Lot sizing and setup risk</small>
+            </a>
+          </div>
+        </div>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/#faq">FAQ</a>
+        <div class="nav-mobile-appearance">
+          <span class="nav-appearance-label">Theme</span>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="theme-icon theme-icon-sun" data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg><svg class="theme-icon theme-icon-moon" data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.6 8.6 0 1 0 11.4 11.4Z"/></svg><span class="sr-only" data-theme-label>Dark</span></button>
+        </div>
+        <div class="nav-mobile-cta-row">
+          <a class="nav-login" href="/login.html">Login</a>
+          <a class="button button-small" href="/signup.html">Start for free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tools-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Trader math workbench</p>
+        <h1>Check the numbers <em>before the entry.</em></h1>
+        <p class="tools-lede">Five essential calculators for measuring edge, drawdown survival, payoff ratios, and exact risk per setup.</p>
+
+        <div class="tools-tabbar" role="tablist" aria-label="Trading calculators">
+          <button class="tools-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tool-expectancy" data-tool-tab="expectancy">Expectancy calculator</button>
+          <button class="tools-tab" type="button" role="tab" aria-selected="false" aria-controls="tool-breakeven" data-tool-tab="breakeven">Breakeven win rate</button>
+          <button class="tools-tab" type="button" role="tab" aria-selected="false" aria-controls="tool-risk-of-ruin" data-tool-tab="risk-of-ruin">Risk of ruin</button>
+          <button class="tools-tab" type="button" role="tab" aria-selected="false" aria-controls="tool-profit-factor" data-tool-tab="profit-factor">Profit factor</button>
+          <button class="tools-tab" type="button" role="tab" aria-selected="false" aria-controls="tool-position-size" data-tool-tab="position-size">Position size &amp; R:R</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-stage">
+      <div class="container">
+        <!-- 1. Expectancy Calculator -->
+        <article class="tool-panel is-active" id="tool-expectancy" data-tool-panel="expectancy" role="tabpanel">
+          <div class="tool-grid">
+            <div class="tool-card tool-inputs">
+              <div class="tool-card-head">
+                <div>
+                  <span class="tool-kicker">01 / Expectancy calculator</span>
+                  <h2>What each trade is worth</h2>
+                  <p>Measure the average dollar and R-multiple value you earn or lose per setup over time.</p>
+                </div>
+                <button class="tool-reset" type="button" data-reset="expectancy">Reset</button>
+              </div>
+              <div class="tool-fields">
+                <label class="tool-field">
+                  <span>Win rate (%)</span>
+                  <div class="tool-input-wrap">
+                    <input id="exp-win-rate" type="number" min="0" max="100" step="0.1" value="48"/>
+                    <em>%</em>
+                  </div>
+                </label>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Average win ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="exp-avg-win" type="number" min="0" step="1" value="420"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Average loss ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="exp-avg-loss" type="number" min="0.01" step="1" value="180"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                </div>
+                <label class="tool-field">
+                  <span>Sample horizon (trades)</span>
+                  <div class="tool-input-wrap">
+                    <input id="exp-trades" type="number" min="1" max="10000" step="1" value="100"/>
+                    <em>trades</em>
+                  </div>
+                </label>
+              </div>
+              <div class="tool-formula">
+                <span>FORMULA</span>
+                <code>Expectancy = (Win% × Avg Win) − (Loss% × Avg Loss)</code>
+              </div>
+            </div>
+
+            <div class="tool-results">
+              <div class="tool-card tool-hero-result">
+                <span class="result-label">Expectancy per trade</span>
+                <strong class="result-value tabular" id="exp-per-trade">+$108.00</strong>
+                <span class="result-caption" id="exp-caption">Positive edge: +0.60R per trade on average</span>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">Expectancy (R-multiple)</span>
+                  <strong class="result-mini-val tabular" id="exp-r-value">+0.60R</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Reward-to-risk ratio</span>
+                  <strong class="result-mini-val tabular" id="exp-rr-value">2.33 : 1</strong>
+                </div>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label" id="exp-projected-label">Projected 100-trade P&amp;L</span>
+                  <strong class="result-mini-val tabular" id="exp-projected-value">+$10,800.00</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Implied profit factor</span>
+                  <strong class="result-mini-val tabular" id="exp-pf-value">2.15</strong>
+                </div>
+              </div>
+              <div class="tool-card tool-insight" id="exp-insight">
+                <strong>What this tells you</strong>
+                <p>Even with more losses than wins (48% win rate), a 2.33:1 payoff creates steady positive expectancy over a 100-trade sample.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Breakeven Win Rate -->
+        <article class="tool-panel" id="tool-breakeven" data-tool-panel="breakeven" role="tabpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card tool-inputs">
+              <div class="tool-card-head">
+                <div>
+                  <span class="tool-kicker">02 / Breakeven win rate</span>
+                  <h2>The win rate you need</h2>
+                  <p>See the minimum strike rate required to stay flat before commissions and slippage.</p>
+                </div>
+                <button class="tool-reset" type="button" data-reset="breakeven">Reset</button>
+              </div>
+              <div class="tool-mode-switch" role="group" aria-label="Breakeven input mode">
+                <button class="is-active" type="button" data-be-mode="rr" aria-pressed="true">By Reward:Risk</button>
+                <button type="button" data-be-mode="money" aria-pressed="false">By Avg Win / Loss</button>
+              </div>
+              <div class="tool-fields" id="be-rr-fields">
+                <label class="tool-field">
+                  <span>Target Reward-to-Risk (R)</span>
+                  <div class="tool-input-wrap">
+                    <input id="be-rr" type="number" min="0.1" step="0.1" value="2.0"/>
+                    <em>: 1</em>
+                  </div>
+                </label>
+              </div>
+              <div class="tool-fields" id="be-money-fields" hidden>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Average win ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="be-win" type="number" min="0.01" step="1" value="400"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Average loss ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="be-loss" type="number" min="0.01" step="1" value="200"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="tool-fields">
+                <label class="tool-field">
+                  <span>Your actual win rate (%) <em>optional comparison</em></span>
+                  <div class="tool-input-wrap">
+                    <input id="be-actual-wr" type="number" min="0" max="100" step="0.1" value="45"/>
+                    <em>%</em>
+                  </div>
+                </label>
+              </div>
+              <div class="tool-formula">
+                <span>FORMULA</span>
+                <code>Breakeven Win Rate = 1 ÷ (1 + Reward-to-Risk)</code>
+              </div>
+            </div>
+
+            <div class="tool-results">
+              <div class="tool-card tool-hero-result">
+                <span class="result-label">Required breakeven win rate</span>
+                <strong class="result-value tabular" id="be-rate-out">33.3%</strong>
+                <span class="result-caption" id="be-caption">At 2.00R average payoff, you need 1 win every 3 trades to break even</span>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">Edge cushion vs actual</span>
+                  <strong class="result-mini-val tabular" id="be-cushion-out">+11.7%</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Effective R-multiple</span>
+                  <strong class="result-mini-val tabular" id="be-effective-rr">2.00 : 1</strong>
+                </div>
+              </div>
+              <div class="tool-card be-matrix-card">
+                <span class="result-label">Reference thresholds</span>
+                <div class="be-matrix" id="be-matrix">
+                  <div><span>1.0 : 1 R:R</span><b class="tabular">50.0%</b></div>
+                  <div><span>1.5 : 1 R:R</span><b class="tabular">40.0%</b></div>
+                  <div class="is-highlighted"><span>2.0 : 1 R:R</span><b class="tabular">33.3%</b></div>
+                  <div><span>3.0 : 1 R:R</span><b class="tabular">25.0%</b></div>
+                  <div><span>4.0 : 1 R:R</span><b class="tabular">20.0%</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Risk of Ruin -->
+        <article class="tool-panel" id="tool-risk-of-ruin" data-tool-panel="risk-of-ruin" role="tabpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card tool-inputs">
+              <div class="tool-card-head">
+                <div>
+                  <span class="tool-kicker">03 / Risk of ruin</span>
+                  <h2>Odds of blowing the account</h2>
+                  <p>Estimate the statistical probability of hitting your drawdown limit before doubling your cushion.</p>
+                </div>
+                <button class="tool-reset" type="button" data-reset="risk-of-ruin">Reset</button>
+              </div>
+              <div class="tool-fields">
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Win rate (%)</span>
+                    <div class="tool-input-wrap">
+                      <input id="ror-win-rate" type="number" min="1" max="99" step="0.5" value="48"/>
+                      <em>%</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Reward-to-Risk (R)</span>
+                    <div class="tool-input-wrap">
+                      <input id="ror-rr" type="number" min="0.2" max="20" step="0.1" value="1.8"/>
+                      <em>: 1</em>
+                    </div>
+                  </label>
+                </div>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Risk per trade (%)</span>
+                    <div class="tool-input-wrap">
+                      <input id="ror-risk" type="number" min="0.1" max="50" step="0.1" value="1.0"/>
+                      <em>%</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Ruin / max DD threshold (%)</span>
+                    <div class="tool-input-wrap">
+                      <input id="ror-limit" type="number" min="1" max="100" step="1" value="10"/>
+                      <em>%</em>
+                    </div>
+                  </label>
+                </div>
+                <div class="tool-presets" aria-label="Drawdown threshold presets">
+                  <button type="button" data-ror-preset="10">10% Prop limit</button>
+                  <button type="button" data-ror-preset="20">20% Drawdown</button>
+                  <button type="button" data-ror-preset="50">50% Equity</button>
+                  <button type="button" data-ror-preset="100">100% Account</button>
+                </div>
+              </div>
+              <div class="tool-formula">
+                <span>METHOD</span>
+                <code>Absorbing Markov survival solver across consecutive risk units to drawdown threshold</code>
+              </div>
+            </div>
+
+            <div class="tool-results">
+              <div class="tool-card tool-hero-result">
+                <span class="result-label">Probability of hitting ruin limit</span>
+                <strong class="result-value tabular" id="ror-probability">12.4%</strong>
+                <span class="result-caption" id="ror-caption">Survival buffer: 10 consecutive full-R losses to threshold</span>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">Loss units to threshold</span>
+                  <strong class="result-mini-val tabular" id="ror-units">10 trades</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Expectancy per risk unit</span>
+                  <strong class="result-mini-val tabular" id="ror-edge">+0.34R</strong>
+                </div>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">5-loss streak in 100 trades</span>
+                  <strong class="result-mini-val tabular" id="ror-streak5">92.4%</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">8-loss streak in 100 trades</span>
+                  <strong class="result-mini-val tabular" id="ror-streak8">24.7%</strong>
+                </div>
+              </div>
+              <div class="tool-card tool-insight" id="ror-insight">
+                <strong>Risk takeaway</strong>
+                <p>Cutting risk per trade from 1.0% to 0.5% doubles your drawdown buffer and sharply lowers the chance of breaching a 10% limit.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Profit Factor -->
+        <article class="tool-panel" id="tool-profit-factor" data-tool-panel="profit-factor" role="tabpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card tool-inputs">
+              <div class="tool-card-head">
+                <div>
+                  <span class="tool-kicker">04 / Profit factor</span>
+                  <h2>Gross wins vs gross losses</h2>
+                  <p>Measure how many dollars your winners produce for every dollar lost on losing trades.</p>
+                </div>
+                <button class="tool-reset" type="button" data-reset="profit-factor">Reset</button>
+              </div>
+              <div class="tool-mode-switch" role="group" aria-label="Profit factor input mode">
+                <button class="is-active" type="button" data-pf-mode="totals" aria-pressed="true">From Totals</button>
+                <button type="button" data-pf-mode="averages" aria-pressed="false">From Win Rate &amp; Averages</button>
+              </div>
+              <div class="tool-fields" id="pf-totals-fields">
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Gross profits ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="pf-gross-win" type="number" min="0" step="10" value="8450"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Gross losses ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="pf-gross-loss" type="number" min="0" step="10" value="4200"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="tool-fields" id="pf-averages-fields" hidden>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Total trades</span>
+                    <div class="tool-input-wrap">
+                      <input id="pf-count" type="number" min="1" step="1" value="50"/>
+                      <em>trades</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Win rate (%)</span>
+                    <div class="tool-input-wrap">
+                      <input id="pf-wr" type="number" min="0" max="100" step="0.5" value="52"/>
+                      <em>%</em>
+                    </div>
+                  </label>
+                </div>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Average win ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="pf-avg-w" type="number" min="0" step="1" value="325"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Average loss ($)</span>
+                    <div class="tool-input-wrap">
+                      <input id="pf-avg-l" type="number" min="0.01" step="1" value="175"/>
+                      <em>USD</em>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="tool-formula">
+                <span>FORMULA</span>
+                <code>Profit Factor = Gross Profits ÷ Gross Losses</code>
+              </div>
+            </div>
+
+            <div class="tool-results">
+              <div class="tool-card tool-hero-result">
+                <span class="result-label">Profit factor</span>
+                <strong class="result-value tabular" id="pf-value-out">2.01</strong>
+                <span class="result-caption" id="pf-caption">Strong efficiency: $2.01 earned per $1.00 lost</span>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">Net profit</span>
+                  <strong class="result-mini-val tabular" id="pf-net-out">+$4,250.00</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Quality band</span>
+                  <strong class="result-mini-val" id="pf-band-out">Strong (2.0+)</strong>
+                </div>
+              </div>
+              <div class="tool-card be-matrix-card">
+                <span class="result-label">Profit factor benchmarks</span>
+                <div class="be-matrix">
+                  <div><span>Below 1.00</span><b>Net losing</b></div>
+                  <div><span>1.00 – 1.49</span><b>Marginal / fee-sensitive</b></div>
+                  <div><span>1.50 – 1.99</span><b>Solid system edge</b></div>
+                  <div><span>2.00 +</span><b>Strong payoff efficiency</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Position Size & R:R -->
+        <article class="tool-panel" id="tool-position-size" data-tool-panel="position-size" role="tabpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card tool-inputs">
+              <div class="tool-card-head">
+                <div>
+                  <span class="tool-kicker">05 / Position size &amp; R:R</span>
+                  <h2>Lot sizing and setup risk</h2>
+                  <p>Calculate exact risk amount, lot size, and Reward:Risk in USD ($) or NGN (₦).</p>
+                </div>
+                <button class="tool-reset" type="button" data-reset="position-size">Reset</button>
+              </div>
+              <div class="tool-fields">
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Account currency</span>
+                    <div class="tool-mode-switch tool-mode-inline" role="group" aria-label="Account currency">
+                      <button class="is-active" type="button" data-ps-currency="USD" aria-pressed="true">USD ($)</button>
+                      <button type="button" data-ps-currency="NGN" aria-pressed="false">NGN (₦)</button>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Contract size</span>
+                    <select id="ps-contract">
+                      <option value="100000">FX Standard (100,000 / lot)</option>
+                      <option value="100">Gold / XAU (100 oz / lot)</option>
+                      <option value="1">Index / Crypto (1 / unit)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Account balance</span>
+                    <div class="tool-input-wrap">
+                      <input id="ps-balance" type="number" min="1" step="any" value="10000"/>
+                      <em id="ps-currency-tag">USD</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Risk per trade (%)</span>
+                    <div class="tool-input-wrap">
+                      <input id="ps-risk-pct" type="number" min="0.05" max="100" step="0.1" value="1"/>
+                      <em>%</em>
+                    </div>
+                  </label>
+                </div>
+                <div class="tool-field-row">
+                  <label class="tool-field">
+                    <span>Entry price</span>
+                    <div class="tool-input-wrap">
+                      <input id="ps-entry" type="number" min="0.00001" step="any" value="1.1000"/>
+                      <em>price</em>
+                    </div>
+                  </label>
+                  <label class="tool-field">
+                    <span>Stop-loss price</span>
+                    <div class="tool-input-wrap">
+                      <input id="ps-stop" type="number" min="0.00001" step="any" value="1.0950"/>
+                      <em>price</em>
+                    </div>
+                  </label>
+                </div>
+                <label class="tool-field">
+                  <span>Take-profit price <em>optional</em></span>
+                  <div class="tool-input-wrap">
+                    <input id="ps-target" type="number" min="0.00001" step="any" value="1.1125"/>
+                    <em>price</em>
+                  </div>
+                </label>
+              </div>
+              <div class="tool-workspace-cta">
+                <span>Need 100+ instrument rules &amp; live NGN conversion?</span>
+                <a href="/risk-tools.html">Open workspace calculator →</a>
+              </div>
+            </div>
+
+            <div class="tool-results">
+              <div class="tool-card tool-hero-result">
+                <span class="result-label">Recommended position size</span>
+                <strong class="result-value tabular" id="ps-lots-out">0.20 lots</strong>
+                <span class="result-caption" id="ps-caption">20,000 units · risking $100.00 across 0.0050 stop distance</span>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">Amount at risk</span>
+                  <strong class="result-mini-val tabular" id="ps-risk-amt">$100.00</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Units / contracts</span>
+                  <strong class="result-mini-val tabular" id="ps-units-out">20,000</strong>
+                </div>
+              </div>
+              <div class="result-pair">
+                <div class="tool-card result-mini">
+                  <span class="result-label">Reward : Risk</span>
+                  <strong class="result-mini-val tabular" id="ps-rr-out">2.50 : 1</strong>
+                </div>
+                <div class="tool-card result-mini">
+                  <span class="result-label">Potential target P&amp;L</span>
+                  <strong class="result-mini-val tabular" id="ps-profit-out">+$250.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta section-pad">
+      <div class="container final-cta-inner">
+        <p class="section-kicker">Turn math into a repeatable record</p>
+        <h2>Track the real expectancy inside your journal.</h2>
+        <p>Log your setups, inspect your real profit factor and win rate, and refine what actually works.</p>
+        <a class="button button-primary" href="/signup.html">Create your free account <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/"><span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="brand-name">Trade Vera</span></a>
+        <p>Your trading data, made useful.</p>
+      </div>
+      <div class="footer-links">
+        <div><span class="footer-heading">Product</span><a href="/#features">Features</a><a href="/#showcase">Journal</a><a href="/tools.html">Trading tools</a><a href="/pricing.html">Pricing</a></div>
+        <div><span class="footer-heading">Resources</span><a href="/#faq">FAQ</a><a href="/login.html">Login</a><a href="/signup.html">Create account</a></div>
+        <div><span class="footer-heading">Legal</span><a href="/#privacy">Privacy</a><a href="/#terms">Terms</a><a href="/">Product note</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Trade Vera</span>
+      <span id="privacy">Privacy and terms pages can be connected here when finalized.</span>
+      <span id="terms">Not financial advice. Trade Vera does not guarantee trading outcomes.</span>
+    </div>
+  </footer>
+
+  <script src="/theme.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#08090b"/>
+  <title>Journal — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high" />
+  <link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/>
+  <script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"light",t=null;try{t=localStorage.getItem(k);if(localStorage.getItem("trade-vera-sidebar-collapsed")==="1")r.dataset.sidebarCollapsed="true"}catch(e){}r.dataset.theme=t||d}())</script>
+  <link rel="stylesheet" href="/workspace.css"/>
+</head>
+<body data-theme-default="dark" data-page="journal">
+  <div class="app-shell">
+    <div class="mobile-topbar">
+      <a class="brand" href="/"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span>Trade Vera</span></a>
+      <button class="mobile-menu-btn" type="button" data-menu-toggle aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="sidebar-brand-link" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="sidebar-brand-text">Trade Vera</span></a>
+        <button class="sidebar-mobile-close" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sidebar-actions">
+        <a class="sidebar-add-trade" href="/journal.html?open=1" data-sidebar-add-trade data-tooltip="Add Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-label">Add Trade</span></a>
+        <a class="sidebar-broker-spotlight" href="/broker-integration.html" data-tooltip="Broker Integration"><span class="spotlight-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="nav-label">Broker Integration</span></a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <a href="/dashboard.html" data-tooltip="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg><span class="nav-label">Dashboard</span></a>
+        <a href="/analytics.html" data-tooltip="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg><span class="nav-label">Analytics</span></a>
+        <a class="active" aria-current="page" href="/journal.html" data-tooltip="Journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg><span class="nav-label">Journal</span></a>
+        <a href="/playbook.html" data-tooltip="Playbook"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg><span class="nav-label">Playbook</span></a>
+        <a href="/risk-tools.html" data-tooltip="Risk Calculator"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg><span class="nav-label">Risk Calculator</span></a>
+        <a href="https://tvbacktest-6zctscjq.manus.space/" target="_blank" rel="noopener noreferrer" data-tooltip="Charting"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg><span class="nav-label">Charting</span></a>
+        <a href="/settings.html" data-tooltip="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span class="nav-label">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" data-user-avatar>T</span>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" data-user-name>Trader</div>
+              <div class="sidebar-user-email" data-user-email></div>
+            </div>
+          </div>
+          <button class="logout-link" data-logout data-tooltip="Sign out" type="button" aria-label="Sign out" title="Sign out"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 18L8.5 12l6-6"/></svg></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+    <main class="main-content">
+      <div class="page-header journal-hero">
+        <div class="journal-hero-copy">
+          <div class="page-eyebrow">Journal</div>
+          <h1 class="page-title">Your trades</h1>
+          <p class="page-subtitle">Every entry, exit, session, and R multiple in one place.</p>
+        </div>
+        <div class="journal-header-actions">
+          <a class="btn btn-secondary journal-hdr-btn" href="/import-trades.html">
+            <svg class="journal-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Import CSV</span>
+          </a>
+          <button class="btn btn-primary journal-hdr-btn" id="add-trade-btn" type="button">
+            <svg class="journal-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Log a trade</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="journal-toolbar-wrap">
+        <div class="journal-toolbar journal-toolbar-inline">
+          <div class="journal-search-wrap">
+            <svg class="journal-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="search-input journal-search-input" id="search-input" type="search" placeholder="Search pair or strategy…" aria-label="Search pair or strategy"/>
+          </div>
+          <select class="search-input journal-sort-select" id="journal-sort" aria-label="Sort trades">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highest_pnl">Highest P&amp;L</option>
+            <option value="lowest_pnl">Lowest P&amp;L</option>
+            <option value="highest_r">Highest R</option>
+          </select>
+          <button class="btn btn-secondary journal-filter-btn journal-filter-icon-btn" id="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="journal-filter-panel" aria-label="Filters" title="Filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            <span class="filter-count-badge" id="filter-count-badge" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="journal-outcome-strip" id="journal-outcome-strip" role="tablist" aria-label="Filter by outcome">
+          <button type="button" class="journal-outcome-chip active" data-outcome-chip="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="journal-outcome-chip" data-outcome-chip="open" role="tab" aria-selected="false">Open</button>
+          <button type="button" class="journal-outcome-chip" data-outcome-chip="win" role="tab" aria-selected="false">Wins</button>
+          <button type="button" class="journal-outcome-chip" data-outcome-chip="loss" role="tab" aria-selected="false">Losses</button>
+          <button type="button" class="journal-outcome-chip" data-outcome-chip="breakeven" role="tab" aria-selected="false">Breakeven</button>
+        </div>
+
+        <div class="journal-filter-scrim" id="journal-filter-scrim" hidden></div>
+        <aside class="glass-panel journal-filter-panel" id="journal-filter-panel" aria-label="Trade filters" hidden>
+          <div class="journal-filter-drawer-head">
+            <div>
+              <h2 class="journal-filter-drawer-title">Filters</h2>
+              <p class="journal-filter-drawer-sub">Refine your trade ledger by account, session, or dates.</p>
+            </div>
+            <button class="icon-btn journal-filter-close-btn" id="filter-close-btn" type="button" aria-label="Close filters">×</button>
+          </div>
+          <div class="journal-filter-drawer-body">
+            <section class="journal-filter-section" aria-labelledby="jf-sec-scope">
+              <div class="journal-filter-sec-head">
+                <h3 id="jf-sec-scope">Scope</h3>
+                <button class="journal-filter-sec-clear" type="button" data-clear-section="scope">Clear</button>
+              </div>
+              <div class="journal-filter-grid is-2col">
+                <div class="field">
+                  <label for="filter-account">Trading account</label>
+                  <select id="filter-account">
+                    <option value="all">All accounts</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-pair">Pair / symbol</label>
+                  <select id="filter-pair">
+                    <option value="all">All pairs</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="journal-filter-section" aria-labelledby="jf-sec-criteria">
+              <div class="journal-filter-sec-head">
+                <h3 id="jf-sec-criteria">Criteria</h3>
+                <button class="journal-filter-sec-clear" type="button" data-clear-section="criteria">Clear</button>
+              </div>
+              <div class="journal-filter-grid is-2col">
+                <div class="field">
+                  <label for="filter-outcome">Trade outcome</label>
+                  <select id="filter-outcome">
+                    <option value="all">All outcomes</option>
+                    <option value="open">Open</option>
+                    <option value="win">Win</option>
+                    <option value="loss">Loss</option>
+                    <option value="breakeven">Breakeven</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-direction">Direction</label>
+                  <select id="filter-direction">
+                    <option value="all">All directions</option>
+                    <option value="long">Long / Buy</option>
+                    <option value="short">Short / Sell</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-session">Trading session</label>
+                  <select id="filter-session">
+                    <option value="all">All sessions</option>
+                    <option value="sydney">Sydney</option>
+                    <option value="tokyo">Tokyo</option>
+                    <option value="london">London</option>
+                    <option value="new_york">New York</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filter-strategy">Strategy / setup</label>
+                  <select id="filter-strategy">
+                    <option value="all">All strategies</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="journal-filter-section" aria-labelledby="jf-sec-dates">
+              <div class="journal-filter-sec-head">
+                <h3 id="jf-sec-dates">Dates</h3>
+                <button class="journal-filter-sec-clear" type="button" data-clear-section="dates">Clear</button>
+              </div>
+              <div class="journal-filter-grid is-dates">
+                <div class="field">
+                  <label for="journal-from">From</label>
+                  <div class="jnl-date-control" data-date-wrap="from">
+                    <input id="journal-from" type="date"/>
+                    <span class="jnl-date-placeholder" aria-hidden="true">Start date</span>
+                    <svg class="jnl-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="journal-to">To</label>
+                  <div class="jnl-date-control" data-date-wrap="to">
+                    <input id="journal-to" type="date"/>
+                    <span class="jnl-date-placeholder" aria-hidden="true">End date</span>
+                    <svg class="jnl-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="journal-filter-footer">
+            <button class="btn btn-secondary journal-filter-reset" id="filter-reset-btn" type="button">Reset all</button>
+            <button class="btn btn-primary journal-filter-done" id="filter-done-btn" type="button">Apply filters</button>
+          </div>
+        </aside>
+
+        <div class="active-filters-bar" id="active-filters-bar" hidden aria-live="polite"></div>
+      </div>
+
+      <div class="tv-currency-banner" id="journal-currency-banner" hidden role="status"></div>
+
+      <section class="glass-panel panel journal-ledger-panel">
+        <div class="trade-table-wrap" id="table-wrap">
+          <div class="empty-state journal-empty-state"><div class="empty-state-title">Loading your journal</div></div>
+        </div>
+        <div class="journal-pagination" id="journal-pagination" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Log / Edit Trade Modal -->
+  <div class="modal-overlay" id="trade-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-panel modal tv-trade-modal">
+      <div class="modal-header tv-modal-header">
+        <div class="tv-modal-title-group">
+          <div class="tv-modal-eyebrow">Trade entry</div>
+          <div class="tv-modal-title-row">
+            <h2 id="modal-title">Log a trade</h2>
+            <span class="badge badge-open tv-outcome-pill" id="modal-outcome-pill">Open</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+
+      <form id="trade-form" novalidate>
+        <input type="hidden" id="trade-id"/>
+
+        <div class="tv-trade-form-body">
+          <!-- Group 1: Trade Setup & Timing -->
+          <section class="tv-form-section" aria-labelledby="section-setup-title">
+            <div class="tv-section-head">
+              <div>
+                <h3 id="section-setup-title">Setup &amp; timing</h3>
+                <p>Instrument, direction, session, and playbook tagging.</p>
+              </div>
+              <span class="tv-section-tag">1 · Context</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pair">Pair / symbol</label>
+                <input id="pair" type="text" list="tv-pair-list" autocomplete="off" placeholder="EURUSD" maxlength="40" required/>
+                <datalist id="tv-pair-list"></datalist>
+                <div class="tv-pair-chips" id="tv-pair-chips" aria-label="Quick pair presets">
+                  <button type="button" class="tv-pair-chip" data-pair-chip="EURUSD">EURUSD</button>
+                  <button type="button" class="tv-pair-chip" data-pair-chip="GBPUSD">GBPUSD</button>
+                  <button type="button" class="tv-pair-chip" data-pair-chip="XAUUSD">XAUUSD</button>
+                  <button type="button" class="tv-pair-chip" data-pair-chip="NAS100">NAS100</button>
+                  <button type="button" class="tv-pair-chip" data-pair-chip="US30">US30</button>
+                  <button type="button" class="tv-pair-chip" data-pair-chip="BTCUSD">BTCUSD</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Direction</label>
+                <div class="toggle-group tv-direction-toggle" id="direction-toggle">
+                  <button class="active" type="button" data-value="long">Long / Buy</button>
+                  <button type="button" data-value="short">Short / Sell</button>
+                </div>
+                <p class="field-hint">Choose long for buys or short for sells.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Date</label>
+                <input id="date" type="date" required/>
+              </div>
+              <div class="field">
+                <label for="time">Trade time <span>(optional)</span></label>
+                <input id="time" type="time"/>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="session">Trading session <span>(auto DST or manual)</span></label>
+                <select id="session">
+                  <option value="">Auto-detect from time</option>
+                  <option value="sydney">Sydney</option>
+                  <option value="tokyo">Tokyo</option>
+                  <option value="london">London</option>
+                  <option value="new_york">New York</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="field-hint" id="session-hint"></p>
+              </div>
+              <div class="field">
+                <label for="strategy">Strategy / setup <span>(optional)</span></label>
+                <input id="strategy" type="text" list="tv-strategy-list" maxlength="160" placeholder="Liquidity sweep + BOS"/>
+                <datalist id="tv-strategy-list"></datalist>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="accountId">Trading account <span>(optional)</span></label>
+                <select id="accountId">
+                  <option value="">Manual / Unassigned</option>
+                </select>
+              </div>
+              <div class="field"></div>
+            </div>
+          </section>
+
+          <!-- Group 2: Execution Levels & Risk Preview -->
+          <section class="tv-form-section" aria-labelledby="section-levels-title">
+            <div class="tv-section-head">
+              <div>
+                <h3 id="section-levels-title">Execution levels &amp; sizing</h3>
+                <p>Enter exact prices or switch to pips/points for stop and target.</p>
+              </div>
+              <span class="tv-section-tag">2 · Risk</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field price-mode-field">
+                <label>Stop / target input</label>
+                <div class="toggle-group" id="price-mode-toggle">
+                  <button class="active" type="button" data-value="price">Price</button>
+                  <button type="button" data-value="pips">Pips</button>
+                </div>
+                <p class="field-hint">Choose how you want to journal your SL and TP.</p>
+              </div>
+              <div class="field">
+                <label for="positionSize">Position / lot size <span>(optional)</span></label>
+                <input id="positionSize" type="number" step="any" min="0" inputmode="decimal" placeholder="0.10"/>
+                <p class="field-hint">Standard lots for FX/metals, contracts for indices/crypto.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="entry">Entry price</label>
+                <input id="entry" type="number" step="any" inputmode="decimal" placeholder="1.1000" required/>
+              </div>
+              <div class="field">
+                <label for="exitPrice">Exit price <span>(if closed)</span></label>
+                <input id="exitPrice" type="number" step="any" inputmode="decimal" placeholder="1.1150"/>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="stopLoss">Stop loss <span id="stop-loss-unit">price</span></label>
+                <input id="stopLoss" type="number" step="any" inputmode="decimal" placeholder="1.0950" required/>
+                <input id="stopLossPips" type="number" step="any" min="0" inputmode="decimal" placeholder="15" hidden/>
+                <p class="field-hint" id="stop-loss-hint"></p>
+              </div>
+              <div class="field">
+                <label for="takeProfit">Take profit <span>(optional) · <span id="take-profit-unit">price</span></span></label>
+                <input id="takeProfit" type="number" step="any" inputmode="decimal" placeholder="1.1150"/>
+                <input id="takeProfitPips" type="number" step="any" min="0" inputmode="decimal" placeholder="50" hidden/>
+                <p class="field-hint" id="take-profit-hint"></p>
+              </div>
+            </div>
+
+            <div class="modal-rr-preview tv-risk-summary-strip" aria-live="polite">
+              <div class="modal-rr-item">
+                <div class="modal-rr-label">Risk</div>
+                <div class="modal-rr-value mono" id="preview-risk">—</div>
+                <div class="tv-risk-sub mono" id="preview-risk-usd"></div>
+              </div>
+              <div class="modal-rr-item">
+                <div class="modal-rr-label">Planned R:R</div>
+                <div class="modal-rr-value mono" id="preview-rr">—</div>
+              </div>
+              <div class="modal-rr-item">
+                <div class="modal-rr-label">Realized R</div>
+                <div class="modal-rr-value mono" id="preview-realized">—</div>
+              </div>
+              <div class="modal-rr-item">
+                <div class="modal-rr-label">Est. Net P&amp;L</div>
+                <div class="modal-rr-value mono" id="preview-pnl">—</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Group 3: P&L -->
+          <section class="tv-form-section" aria-labelledby="section-pnl-title">
+            <div class="tv-section-head">
+              <div>
+                <h3 id="section-pnl-title">Profit &amp; loss</h3>
+                <p>Auto-calculate net profit from exit and size or enter manual P&amp;L.</p>
+              </div>
+              <span class="tv-section-tag">3 · Settlement</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field price-mode-field">
+                <label>P&amp;L mode</label>
+                <div class="toggle-group" id="pnl-mode-toggle">
+                  <button class="active" type="button" data-value="auto">Auto</button>
+                  <button type="button" data-value="manual">Manual</button>
+                </div>
+                <p class="field-hint" id="pnl-mode-hint">Auto computes Net P&amp;L from entry, exit price, and lot size.</p>
+              </div>
+              <div class="field">
+                <label for="pnl">Net profit / loss <span id="pnl-label-note">(auto)</span></label>
+                <div class="input-suffix">
+                  <input id="pnl" type="number" step="any" inputmode="decimal" placeholder="125.00"/>
+                  <span id="pnl-currency-suffix">USD</span>
+                </div>
+                <p class="field-hint" id="pnl-calc-hint"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Group 4: Psychology & Trade Notes -->
+          <section class="tv-form-section" aria-labelledby="section-review-title">
+            <div class="tv-section-head">
+              <div>
+                <h3 id="section-review-title">Psychology &amp; trade notes</h3>
+                <p>Capture mindset, rule adherence, and execution notes—typed or dictated live.</p>
+              </div>
+              <span class="tv-section-tag">4 · Debrief</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="emotion">Emotion <span>(optional)</span></label>
+                <select id="emotion">
+                  <option value="">Choose state</option>
+                  <option>Calm</option>
+                  <option>Confident</option>
+                  <option>Fearful</option>
+                  <option>Hesitant</option>
+                  <option>Frustrated</option>
+                  <option>FOMO</option>
+                  <option>Overconfident</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="discipline">Discipline <span>(optional)</span></label>
+                <select id="discipline">
+                  <option value="">Choose rule status</option>
+                  <option>Followed my plan</option>
+                  <option>Partially followed my plan</option>
+                  <option>Broke my rules</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field tv-notes-field">
+              <div class="notes-label-row">
+                <label for="notes">Trade notes <span>(editable · typed or live speech)</span></label>
+                <span class="notes-dictate-live" id="notes-dictate-live" hidden><span class="voice-indicator-dot" aria-hidden="true"></span><span id="notes-dictate-live-label">Listening…</span></span>
+              </div>
+              <div class="notes-input-wrap">
+                <textarea id="notes" placeholder="Setup confluence, execution quality, mistakes, and key lessons…"></textarea>
+                <button class="notes-mic-btn" id="notes-mic-btn" type="button" aria-label="Quick live speech dictation" aria-pressed="false" title="Dictate directly into Notes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                    <line x1="8" y1="22" x2="16" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="notes-interim-preview" id="notes-interim-preview" hidden></p>
+              <p class="field-hint" id="notes-dictate-hint">Click the mic button in the corner to dictate directly into Notes, or type freely.</p>
+              <div class="field-error" id="voice-error" role="alert"></div>
+            </div>
+          </section>
+
+          <!-- Group 5: Chart Visuals -->
+          <section class="image-upload-section" aria-labelledby="image-section-title">
+            <div class="image-section-heading">
+              <div>
+                <h3 id="image-section-title">Trade visuals</h3>
+                <p>Keep the chart context around the decision, not just the numbers.</p>
+              </div>
+              <span class="media-helper">JPG · PNG · WebP · GIF · 5 MB max</span>
+            </div>
+            <div class="image-upload-grid">
+              <div class="image-upload-card" data-upload-card="before">
+                <div class="upload-card-head"><span>Before trade</span><span id="before-image-status">Optional</span></div>
+                <label class="file-picker"><input id="before-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"/><span>Choose image or drag &amp; drop</span></label>
+                <img id="before-image-preview" class="image-preview" alt="" aria-hidden="true" hidden/>
+                <button class="remove-image" data-remove-image="before" type="button" hidden>Remove image</button>
+              </div>
+              <div class="image-upload-card" data-upload-card="after">
+                <div class="upload-card-head"><span>After trade</span><span id="after-image-status">Optional</span></div>
+                <label class="file-picker"><input id="after-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"/><span>Choose image or drag &amp; drop</span></label>
+                <img id="after-image-preview" class="image-preview" alt="" aria-hidden="true" hidden/>
+                <button class="remove-image" data-remove-image="after" type="button" hidden>Remove image</button>
+              </div>
+            </div>
+            <div class="field-error" id="image-error" role="alert"></div>
+          </section>
+        </div>
+
+        <div class="tv-modal-footer">
+          <div class="field-error" id="form-error" role="alert"></div>
+          <div class="tv-modal-footer-actions">
+            <button class="btn btn-secondary" id="modal-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" id="save-trade-btn" type="submit">Save trade</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Voice Note Review Modal -->
+  <div class="modal-overlay" id="voice-review-modal" role="dialog" aria-modal="true" aria-labelledby="voice-review-title">
+    <div class="glass-panel modal voice-review-modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="voice-review-title">Trade voice note</h3>
+          <p class="voice-review-sub" id="voice-review-sub"></p>
+        </div>
+        <button class="icon-btn" id="voice-review-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="voice-review-body">
+        <audio class="voice-audio-player" id="voice-review-audio" controls></audio>
+        <div class="voice-playback-meta mono" id="voice-review-meta">Loading audio…</div>
+        <div class="voice-review-transcript-wrap" id="voice-review-transcript-wrap" hidden>
+          <div class="voice-review-transcript-label">Transcript</div>
+          <p class="voice-review-transcript" id="voice-review-transcript"></p>
+        </div>
+        <div class="field-error" id="voice-review-error" role="alert"></div>
+      </div>
+      <div class="voice-review-actions">
+        <button class="btn btn-secondary" id="voice-review-edit-btn" type="button">Edit trade</button>
+        <button class="btn btn-primary" id="voice-review-done-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Trade Confirm Modal -->
+  <div class="modal-overlay" id="delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
+    <div class="glass-panel modal broker-confirm-modal">
+      <div class="modal-header">
+        <h3 id="delete-confirm-title">Delete trade</h3>
+        <button class="icon-btn" id="delete-confirm-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="broker-confirm-copy" id="delete-confirm-copy">Delete this trade? This cannot be undone.</p>
+      <div class="broker-confirm-actions">
+        <button class="btn btn-secondary" id="delete-confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary broker-danger-btn" id="delete-confirm-submit" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/workspace.js" defer></script>
+  <script src="/instruments.js" defer></script>
+  <script src="/voice-normalizer.js" defer></script>
+  <script src="/journal.js" defer></script>
+  <script src="/theme.js" defer></script>
+  <script src="/reminders.js" defer></script>
+</body>
+</html>

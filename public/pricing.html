@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0B0B0D"/>
+  <meta name="description" content="Start free with Trade Vera, or try Pro free for 14 days — $10/month or $99/year. Log trades, import broker CSVs, and track R-multiples."/>
+  <meta property="og:title" content="Pricing — Trade Vera"/>
+  <meta property="og:description" content="Start free, or unlock full analytics, CSV imports, and TradeVera Score with a 14-day Pro trial."/>
+  <meta property="og:type" content="website"/>
+  <title>Pricing — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high"/>
+  <link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/>
+  <script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"dark",t=null;try{t=localStorage.getItem(k)}catch(e){}r.dataset.theme=t||d}())</script>
+  <link rel="stylesheet" href="/styles.css"/>
+  <link rel="stylesheet" href="/pricing.css"/>
+</head>
+<body class="pricing-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Trade Vera home">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span>
+        <span class="brand-name">Trade Vera</span>
+      </a>
+      <div class="nav-mobile-right">
+        <a class="mobile-header-cta" href="/signup.html">Start free</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="/#features">Features</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button class="nav-dropdown-trigger" type="button" data-dropdown-trigger aria-expanded="false" aria-controls="tools-dropdown-menu">
+            <span>Tools</span>
+            <svg class="nav-dropdown-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="tools-dropdown-menu" data-dropdown-menu hidden>
+            <a class="nav-dropdown-item" href="/tools.html#expectancy"><strong>Expectancy calculator</strong><small>What each trade is worth</small></a>
+            <a class="nav-dropdown-item" href="/tools.html#breakeven"><strong>Breakeven win rate</strong><small>The win rate you need</small></a>
+            <a class="nav-dropdown-item" href="/tools.html#risk-of-ruin"><strong>Risk of ruin</strong><small>Odds of blowing the account</small></a>
+            <a class="nav-dropdown-item" href="/tools.html#profit-factor"><strong>Profit factor</strong><small>Gross wins vs gross losses</small></a>
+            <div class="nav-dropdown-divider" role="separator"></div>
+            <a class="nav-dropdown-item" href="/tools.html#position-size"><strong>Position size &amp; R:R</strong><small>Lot sizing and setup risk</small></a>
+          </div>
+        </div>
+        <a class="nav-pricing" href="/pricing.html" aria-current="page">Pricing</a>
+        <a href="/#faq">FAQ</a>
+        <div class="nav-mobile-appearance">
+          <span class="nav-appearance-label">Theme</span>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light mode">
+            <svg class="theme-icon theme-icon-sun" data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+            <svg class="theme-icon theme-icon-moon" data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.6 8.6 0 1 0 11.4 11.4Z"/></svg>
+            <span class="sr-only" data-theme-label>Dark</span>
+          </button>
+        </div>
+        <div class="nav-mobile-cta-row">
+          <a class="nav-login" href="/login.html">Login</a>
+          <a class="button button-small" href="/signup.html">Start for free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Tight, High-Contrast Hero -->
+    <section class="pricing-hero">
+      <div class="container pricing-hero-inner">
+        <span class="pr-eyebrow">Simple by design</span>
+        <h1>Start free. <em>Upgrade when you need depth.</em></h1>
+        <p class="pr-hero-sub">Log trades, import broker CSVs, and track R-multiples in one clean journal.</p>
+
+        <!-- Monthly / Annual Segmented Billing Toggle -->
+        <div class="pr-billing-wrap">
+          <div class="pr-billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" class="pr-billing-btn is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="pr-billing-btn" data-billing="annual" aria-pressed="false">
+              <span>Annual</span>
+              <span class="pr-save-pill">Save 17%</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Unified Plan Cards -->
+    <section class="plans-section" aria-label="Pricing plans">
+      <div class="container">
+        <div class="plan-grid">
+          <!-- Basic (Free) -->
+          <article class="plan-card plan-core">
+            <div class="plan-top">
+              <div class="plan-title-group">
+                <span class="plan-kicker">Start here</span>
+                <h2>Basic</h2>
+                <p class="plan-description">Manual trade logging and daily P&amp;L essentials to build a consistent record.</p>
+              </div>
+              <span class="plan-status plan-status-free">Free forever</span>
+            </div>
+
+            <div class="plan-price">
+              <div class="plan-price-main">
+                <strong>Free</strong>
+                <span class="plan-price-cadence">/ forever</span>
+              </div>
+              <span class="plan-price-note">No card required</span>
+            </div>
+
+            <a class="button plan-cta plan-cta-secondary" href="/signup.html">Start free</a>
+
+            <div class="plan-divider"></div>
+            <h3>Included free</h3>
+            <ul class="feature-list">
+              <li>Manual trade logging with Before &amp; After charts</li>
+              <li>Daily P&amp;L calendar &amp; trade counts</li>
+              <li>Core dashboard metrics &amp; equity curve</li>
+              <li>Playbook visual trade review</li>
+              <li>Position size &amp; quick R:R calculators</li>
+              <li>Email &amp; Google sign-in</li>
+            </ul>
+          </article>
+
+          <!-- Pro ($10/mo · $99/yr) -->
+          <article class="plan-card plan-pro">
+            <div class="plan-top">
+              <div class="plan-title-group">
+                <span class="plan-kicker">Full access</span>
+                <h2>Pro</h2>
+                <p class="plan-description">More depth for traders who want to inspect their process from every angle.</p>
+              </div>
+              <span class="plan-status plan-status-trial">14-day free trial</span>
+            </div>
+
+            <div class="plan-price">
+              <div class="plan-price-main">
+                <strong id="pro-price-value">$10</strong>
+                <span class="plan-price-cadence" id="pro-price-cadence">/ month</span>
+              </div>
+              <span class="plan-price-note" id="pro-price-note">No card required &middot; $99/yr option</span>
+            </div>
+
+            <a class="button plan-cta plan-cta-primary" href="/signup.html">Start 14-day free trial</a>
+
+            <div class="plan-divider"></div>
+            <h3>Everything in Basic, plus</h3>
+            <ul class="feature-list">
+              <li>Unlimited trade logging &amp; direct CSV imports</li>
+              <li>Deeper performance breakdowns &amp; Tradevera Score</li>
+              <li>Advanced filtering, saved views &amp; Monthly P&amp;L calendar</li>
+              <li>Multi-account &amp; broker organization</li>
+              <li>Full trade history CSV export</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Feature Comparison Matrix -->
+    <section class="comparison-section" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="pr-section-head">
+          <span class="pr-eyebrow">02 / Compare plans</span>
+          <h2 id="compare-title">Every capability, side by side.</h2>
+          <p>Start on Basic with zero commitment, or unlock full diagnostics when your volume grows.</p>
+        </div>
+
+        <div class="comparison-card">
+          <div class="comparison-scroll">
+            <table class="comparison-table" aria-label="Trade Vera plan comparison">
+              <thead>
+                <tr>
+                  <th scope="col" class="cmp-col-feature">Capability</th>
+                  <th scope="col" class="cmp-col-tier">Basic</th>
+                  <th scope="col" class="cmp-col-tier is-pro">Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Manual trade logging</th>
+                  <td><span class="cmp-check" aria-label="Included">✓</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Before / After chart uploads</th>
+                  <td><span class="cmp-check" aria-label="Included">✓</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Daily P&amp;L calendar &amp; notes</th>
+                  <td><span class="cmp-check" aria-label="Included">✓</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Playbook setup review</th>
+                  <td><span class="cmp-check" aria-label="Included">✓</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Position size &amp; R:R calculators</th>
+                  <td><span class="cmp-check" aria-label="Included">✓</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Direct broker CSV imports</th>
+                  <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Multi-account &amp; broker organization</th>
+                  <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">TradeVera Score &amp; radar analytics</th>
+                  <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Advanced filtering &amp; saved views</th>
+                  <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Full CSV export</th>
+                  <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+                  <td class="is-pro"><span class="cmp-check" aria-label="Included">✓</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Concise FAQ Accordion -->
+    <section class="pricing-faq" aria-labelledby="faq-title">
+      <div class="container pricing-faq-grid">
+        <div class="pr-section-head">
+          <span class="pr-eyebrow">03 / FAQ</span>
+          <h2 id="faq-title">Clear answers, zero fine print.</h2>
+          <p>Everything you need to know about the free tier, the 14-day trial, and your trade data.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>How does the 14-day free trial work?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>You get full Pro access for 14 days with no credit card required upfront. Upgrade at the end of the trial only if it earns a spot in your workflow.</p>
+          </details>
+          <details>
+            <summary>What happens to my trade data if my trial ends?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Your trade history is never deleted. If you choose not to upgrade, your account reverts to Basic with your past records preserved read-only and exportable anytime.</p>
+          </details>
+          <details>
+            <summary>Can I switch between monthly and annual billing?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Yes. Move between $10/month and $99/year whenever you want. Annual billing saves 17% ($21/year) compared to paying monthly.</p>
+          </details>
+          <details>
+            <summary>Can I cancel anytime?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Yes. Cancel in one step from Settings with no lock-in, exit fees, or surprise renewals.</p>
+          </details>
+          <details>
+            <summary>Is my account data private and read-only?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Yes. Every workspace is strictly isolated to your login, and Trade Vera never places orders or asks for trade execution permissions.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Compact Fintech Mobile Preview Strip -->
+    <section class="mobile-showcase" aria-labelledby="mobile-title">
+      <div class="container">
+        <div class="mobile-showcase-card">
+          <div class="mobile-showcase-copy">
+            <span class="pr-eyebrow">04 / Built for desk &amp; mobile</span>
+            <h2 id="mobile-title">Review trades from anywhere.</h2>
+            <p>Check your daily P&amp;L calendar, log executions, and inspect R-multiples cleanly on 360px phones or wide desktop monitors.</p>
+            <div class="mobile-signals">
+              <span><span class="cmp-check" aria-hidden="true">✓</span> Fast mobile trade logging</span>
+              <span><span class="cmp-check" aria-hidden="true">✓</span> Direct CSV imports with duplicate skipping</span>
+              <span><span class="cmp-check" aria-hidden="true">✓</span> Dark-first interface with light-mode toggle</span>
+            </div>
+          </div>
+
+          <div class="mobile-preview-panel" aria-label="Trade Vera workspace snapshot">
+            <div class="mp-row mp-row-head">
+              <span class="mp-brand">Trade Vera</span>
+              <span class="mp-badge">DEC 2026</span>
+            </div>
+            <div class="mp-kpi-grid">
+              <div class="mp-kpi">
+                <small>NET R</small>
+                <strong class="is-win">+4.82R</strong>
+              </div>
+              <div class="mp-kpi">
+                <small>SCORE</small>
+                <strong>78.4</strong>
+              </div>
+              <div class="mp-kpi">
+                <small>WIN RATE</small>
+                <strong>57.1%</strong>
+              </div>
+            </div>
+            <div class="mp-trade-row">
+              <div>
+                <strong>XAUUSD</strong>
+                <small>Long · London · CSV</small>
+              </div>
+              <span class="mp-r is-win">+2.10R</span>
+            </div>
+            <div class="mp-trade-row">
+              <div>
+                <strong>EURUSD</strong>
+                <small>Short · New York · Manual</small>
+              </div>
+              <span class="mp-r is-loss">-1.00R</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Crisp Closing CTA -->
+    <section class="final-cta" aria-labelledby="closing-cta-title">
+      <div class="container">
+        <div class="final-cta-card">
+          <div class="final-cta-copy">
+            <span class="pr-eyebrow">Ready when you are</span>
+            <h2 id="closing-cta-title">Build a trading record you trust.</h2>
+            <p>Try Pro free for 14 days with no card required, or stay on Basic free forever.</p>
+          </div>
+          <div class="final-cta-actions">
+            <a class="button plan-cta plan-cta-primary" href="/signup.html">Start 14-day free trial</a>
+            <a class="button plan-cta plan-cta-secondary" href="/signup.html">Start free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span>
+          <span class="brand-name">Trade Vera</span>
+        </a>
+        <p>Your trading data, made useful.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <span class="footer-heading">Product</span>
+          <a href="/#features">Features</a>
+          <a href="/#showcase">Journal</a>
+          <a href="/tools.html">Trading tools</a>
+          <a href="/pricing.html">Pricing</a>
+        </div>
+        <div>
+          <span class="footer-heading">Resources</span>
+          <a href="/#faq">FAQ</a>
+          <a href="/login.html">Login</a>
+          <a href="/signup.html">Create account</a>
+        </div>
+        <div>
+          <span class="footer-heading">Legal</span>
+          <a href="/#privacy">Privacy</a>
+          <a href="/#terms">Terms</a>
+          <a href="/third-party-notices.html">Notices</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Trade Vera</span>
+      <span id="privacy">Your trade history stays isolated to your account.</span>
+      <span id="terms">Not financial advice. Trade Vera does not guarantee trading outcomes.</span>
+    </div>
+  </footer>
+
+  <script src="/theme.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.pr-billing-btn[data-billing]');
+      var priceEl = document.getElementById('pro-price-value');
+      var cadenceEl = document.getElementById('pro-price-cadence');
+      var noteEl = document.getElementById('pro-price-note');
+      if (!btns.length || !priceEl || !cadenceEl || !noteEl) return;
+      var plans = {
+        monthly: { price: '$10', cadence: '/ month', note: 'No card required · $99/yr option' },
+        annual: { price: '$99', cadence: '/ year', note: '$8.25/mo · Save 17%' }
+      };
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-billing') === 'annual' ? 'annual' : 'monthly';
+          var cfg = plans[mode];
+          priceEl.textContent = cfg.price;
+          cadenceEl.textContent = cfg.cadence;
+          noteEl.textContent = cfg.note;
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

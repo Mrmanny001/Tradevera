@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0B0B0D"/>
+  <meta name="description" content="Advanced Trade Vera trading analytics, P&L breakdown, period metrics, session performance, and daily calendar drilldowns."/>
+  <title>Analytics — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high"/>
+  <link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/>
+  <script>(function(){var r=document.documentElement,k="trade-vera-theme",d="dark",t=null;try{t=localStorage.getItem(k);if(localStorage.getItem("trade-vera-sidebar-collapsed")==="1")r.dataset.sidebarCollapsed="true"}catch(e){}r.dataset.theme=t||d}())</script>
+  <link rel="stylesheet" href="/workspace.css"/>
+</head>
+<body data-page="analytics" data-theme-default="dark">
+  <div class="app-shell">
+    <div class="mobile-topbar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" width="30" height="30" alt=""/></span><span>Trade Vera</span></a>
+      <button class="mobile-menu-btn" type="button" data-menu-toggle aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="sidebar-brand-link" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" width="34" height="34" alt=""/></span><span class="sidebar-brand-text">Trade Vera</span></a>
+        <button class="sidebar-mobile-close" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sidebar-actions">
+        <a class="sidebar-add-trade" href="/journal.html?open=1" data-sidebar-add-trade data-tooltip="Add Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-label">Add Trade</span></a>
+        <a class="sidebar-broker-spotlight" href="/broker-integration.html" data-tooltip="Broker Integration"><span class="spotlight-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="nav-label">Broker Integration</span></a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <a href="/dashboard.html" data-tooltip="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg><span class="nav-label">Dashboard</span></a>
+        <a class="active" aria-current="page" href="/analytics.html" data-tooltip="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg><span class="nav-label">Analytics</span></a>
+        <a href="/journal.html" data-tooltip="Journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg><span class="nav-label">Journal</span></a>
+        <a href="/playbook.html" data-tooltip="Playbook"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg><span class="nav-label">Playbook</span></a>
+        <a href="/risk-tools.html" data-tooltip="Risk Calculator"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg><span class="nav-label">Risk Calculator</span></a>
+        <a href="https://tvbacktest-6zctscjq.manus.space/" target="_blank" rel="noopener noreferrer" data-tooltip="Charting"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg><span class="nav-label">Charting</span></a>
+        <a href="/settings.html" data-tooltip="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span class="nav-label">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" data-user-avatar>T</span>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" data-user-name>Trader</div>
+              <div class="sidebar-user-email" data-user-email></div>
+            </div>
+          </div>
+          <button class="logout-link" data-logout data-tooltip="Sign out" type="button" aria-label="Sign out" title="Sign out"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 18L8.5 12l6-6"/></svg></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+
+    <main class="main-content analytics-main">
+      <header class="page-header analytics-page-header">
+        <div class="analytics-header-copy">
+          <div class="page-eyebrow">Performance Intelligence</div>
+          <h1 class="page-title">Trading <span>Analytics</span></h1>
+          <p class="page-subtitle">Realized P&amp;L diagnostics, score radar, monthly calendar, and daily execution drilldowns.</p>
+        </div>
+        <div class="analytics-header-actions">
+          <a class="btn btn-secondary" id="analytics-import-cta" href="/import-trades.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span>Import CSV</span>
+          </a>
+          <button class="btn btn-secondary" id="analytics-export-cta" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span>Export</span>
+          </button>
+          <a class="btn btn-primary" href="/journal.html?open=1">+ Log a trade</a>
+        </div>
+      </header>
+
+      <!-- Compact Single-Row Filter Toolbar + Collapsible Panel -->
+      <section class="analytics-filters an-filters-shell" aria-label="Analytics filters">
+        <div class="an-filter-toolbar">
+          <div class="equity-segmented" id="analytics-quick-range" role="group" aria-label="Quick date range">
+            <button type="button" class="active" data-range="all">All time</button>
+            <button type="button" data-range="30d">30D</button>
+            <button type="button" data-range="90d">90D</button>
+            <button type="button" data-range="ytd">YTD</button>
+          </div>
+          <button class="an-filters-toggle" id="analytics-filters-toggle" type="button" aria-expanded="false" aria-controls="analytics-filters-panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+            <span>Filters</span>
+            <span class="an-filter-badge" id="analytics-filter-badge">0</span>
+          </button>
+          <button class="an-reset-link" id="analytics-reset" type="button" hidden>Reset</button>
+        </div>
+
+        <div class="glass-panel an-filters-panel" id="analytics-filters-panel" hidden>
+          <div class="an-filters-panel-head">
+            <div class="an-filters-panel-title">
+              <strong>Filters</strong>
+              <span class="equity-tz-tag mono" id="analytics-tz-tag">UTC</span>
+            </div>
+            <button class="an-panel-close-btn" id="analytics-filters-close" type="button" aria-label="Close filters">×</button>
+          </div>
+
+          <div class="analytics-filter-grid">
+            <label class="date-filter">
+              <span>Account</span>
+              <select id="analytics-account" aria-label="Filter by trading account"><option value="all">All accounts</option></select>
+            </label>
+            <label class="date-filter">
+              <span>Symbol</span>
+              <select id="analytics-pair" aria-label="Filter by symbol"><option value="all">All symbols</option></select>
+            </label>
+            <label class="date-filter">
+              <span>Session</span>
+              <select id="analytics-session" aria-label="Filter by session">
+                <option value="all">All sessions</option>
+                <option value="sydney">Sydney</option>
+                <option value="tokyo">Tokyo</option>
+                <option value="london">London</option>
+                <option value="new_york">New York</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label class="date-filter">
+              <span>Direction</span>
+              <select id="analytics-direction" aria-label="Filter by direction">
+                <option value="all">All</option>
+                <option value="long">Long</option>
+                <option value="short">Short</option>
+              </select>
+            </label>
+            <label class="date-filter an-date-filter">
+              <span>From</span>
+              <span class="an-date-control" data-date-wrap="analytics-from">
+                <input id="analytics-from" type="date" aria-label="From date"/>
+                <span class="an-date-placeholder" aria-hidden="true">Start date</span>
+                <svg class="an-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+            </label>
+            <label class="date-filter an-date-filter">
+              <span>To</span>
+              <span class="an-date-control" data-date-wrap="analytics-to">
+                <input id="analytics-to" type="date" aria-label="To date"/>
+                <span class="an-date-placeholder" aria-hidden="true">End date</span>
+                <svg class="an-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+            </label>
+            <label class="date-filter an-strategy-filter">
+              <span>Strategy</span>
+              <select id="analytics-strategy" aria-label="Filter by strategy">
+                <option value="all">All strategies</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="an-filters-panel-foot">
+            <button class="btn btn-secondary" id="analytics-panel-reset" type="button" disabled>Reset all</button>
+            <button class="btn btn-primary" id="analytics-filters-done" type="button">Done</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tv-currency-banner" id="analytics-currency-banner" hidden role="status"></div>
+
+      <!-- Opt-in Example Banner (shown strictly when user toggles Preview Sample Data) -->
+      <div class="tv-example-callout" id="tv-example-callout" hidden role="status">
+        <span class="tv-example-badge">EXAMPLE · NON-REAL DATA</span>
+        <p>Showing sample trades for preview. Connect your broker or log closed trades in Journal to calculate your real score and calendar.</p>
+        <div class="tv-example-callout-actions">
+          <a class="btn btn-primary" href="/broker-integration.html">Connect broker</a>
+          <button class="tv-sample-toggle-btn" id="tv-example-exit-btn" type="button">Exit Preview</button>
+        </div>
+      </div>
+
+      <!-- Primary Analytical Workspace: Score Radar Card + Monthly P&L Calendar (directly below filters) -->
+      <section class="tv-primary-grid" aria-label="TradeVera Score and Monthly P&L Calendar">
+        <!-- 1. TradeVera Performance Score + Radar Card -->
+        <section class="glass-panel panel tv-score-card" id="tv-score-card" aria-label="TradeVera Performance Score">
+          <div class="tv-score-head">
+            <div class="tv-score-title-block">
+              <div class="tv-score-eyebrow-row">
+                <h2 class="tv-score-kicker">TRADEVERA SCORE</h2>
+                <span class="tv-example-badge" id="tv-score-example-badge" hidden>EXAMPLE</span>
+              </div>
+              <div class="tv-score-figure-row">
+                <strong class="tv-score-num mono" id="tv-score-value">—</strong>
+                <span class="tv-score-denom mono">/ 100</span>
+              </div>
+              <p class="tv-score-meta" id="tv-score-meta">Out of 100 · Loading trades…</p>
+            </div>
+          </div>
+
+          <div class="tv-score-body" id="tv-score-body">
+            <div class="tv-score-radar-wrap" id="tv-score-radar"></div>
+
+            <div class="tv-score-scale-wrap" aria-label="Performance score scale from 0 to 100">
+              <div class="tv-score-scale-bar">
+                <span class="tv-score-marker" id="tv-score-marker" style="left:0%" hidden></span>
+              </div>
+              <div class="tv-score-scale-ticks mono">
+                <span>0</span>
+                <span>20</span>
+                <span>40</span>
+                <span>60</span>
+                <span>80</span>
+                <span>100</span>
+              </div>
+            </div>
+
+            <div class="tv-score-table" id="tv-score-metrics" role="table" aria-label="Score component breakdown"></div>
+          </div>
+
+          <div class="tv-score-empty" id="tv-score-empty" hidden>
+            <div class="tv-score-empty-copy">
+              <strong>No closed trades match these filters</strong>
+              <p>Import a CSV or log closed trades to calculate your TradeVera Score across win rate, profit factor, average win/loss, recovery, and consistency.</p>
+            </div>
+          </div>
+
+          <div class="tv-score-footer">
+            <button class="tv-sample-toggle-btn tv-score-preview-pill" id="tv-score-sample-toggle" type="button" aria-pressed="false">Preview Sample</button>
+            <a class="an-open-journal-link" id="analytics-open-journal-link" href="/journal.html">Open Journal →</a>
+          </div>
+        </section>
+
+        <!-- 2. Monthly P&L Calendar (always visible directly below filters) -->
+        <section class="glass-panel panel calendar-panel analytics-calendar-panel" id="an-calendar-panel" aria-label="Monthly P&L Calendar">
+          <div class="an-cal-top">
+            <div class="an-cal-nav-row">
+              <div class="calendar-nav an-cal-nav">
+                <button class="icon-btn" id="an-cal-prev" type="button" aria-label="Previous month">‹</button>
+                <strong id="an-cal-month">—</strong>
+                <button class="icon-btn" id="an-cal-next" type="button" aria-label="Next month">›</button>
+              </div>
+              <div class="an-cal-right-controls">
+                <span class="tv-example-badge" id="an-cal-example-badge" hidden>EXAMPLE</span>
+                <button class="an-cal-today-btn" id="an-cal-today" type="button">Today</button>
+                <button class="tv-sample-toggle-btn" id="an-cal-sample-toggle" type="button" aria-pressed="false" hidden>Preview Sample</button>
+              </div>
+            </div>
+            <div class="an-cal-summary-strip" id="an-cal-summary" aria-label="Monthly summary statistics">Loading month summary…</div>
+          </div>
+
+          <div class="an-cal-legend" aria-hidden="true">
+            <span class="an-cal-legend-item"><i class="dot is-win"></i>Profit</span>
+            <span class="an-cal-legend-item"><i class="dot is-loss"></i>Loss</span>
+            <span class="an-cal-legend-item"><i class="dot is-flat"></i>Flat</span>
+            <span class="an-cal-legend-item"><i class="dot is-note"></i>Note</span>
+          </div>
+
+          <div class="an-cal-board">
+            <div class="an-cal-grid-wrap" id="an-cal-grid"></div>
+          </div>
+
+          <!-- Inline Day Breakdown Panel (Desktop) -->
+          <div class="an-cal-day-panel" id="an-cal-day-panel" aria-live="polite">
+            <div class="an-cal-day-panel-empty">Select any calendar day to inspect trades, notes, and realized P&amp;L.</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 4 Top KPI Cards -->
+      <section class="stat-grid analytics-kpi-grid" id="analytics-kpi-grid" aria-label="Key trading performance metrics">
+        <div class="glass-panel stat-card"><div class="stat-label">Net realized P&amp;L</div><div class="stat-value">—</div><div class="stat-sub">Loading…</div></div>
+        <div class="glass-panel stat-card"><div class="stat-label">Profit factor</div><div class="stat-value">—</div><div class="stat-sub">Loading…</div></div>
+        <div class="glass-panel stat-card"><div class="stat-label">Win rate &amp; expectancy</div><div class="stat-value">—</div><div class="stat-sub">Loading…</div></div>
+        <div class="glass-panel stat-card"><div class="stat-label">Max drawdown</div><div class="stat-value">—</div><div class="stat-sub">Loading…</div></div>
+      </section>
+
+      <!-- Section Tabs -->
+      <div class="analytics-tabs-bar" role="tablist" aria-label="Analytics sections">
+        <button class="analytics-tab active" type="button" role="tab" aria-selected="true" data-tab="overview">Trading &amp; Statistics</button>
+        <button class="analytics-tab" type="button" role="tab" aria-selected="false" data-tab="periods">Periods</button>
+        <button class="analytics-tab" type="button" role="tab" aria-selected="false" data-tab="breakdowns">Symbols, Sessions &amp; Edge</button>
+      </div>
+
+      <!-- Tab 1: Overview (Equity/Drawdown + Advanced Statistics Ledger) -->
+      <section class="analytics-tab-panel" id="tab-overview" role="tabpanel">
+        <section class="glass-panel panel equity-panel">
+          <div class="panel-heading equity-heading">
+            <div>
+              <h2 class="panel-title" id="an-chart-title">Equity &amp; drawdown curve</h2>
+              <p class="panel-subtitle" id="an-chart-subtitle">Realized progression across closed trades</p>
+            </div>
+            <div class="equity-controls">
+              <div class="equity-segmented" id="an-chart-mode-tabs" role="group" aria-label="Chart view">
+                <button type="button" class="active" data-mode="equity">Equity</button>
+                <button type="button" data-mode="drawdown">Drawdown</button>
+              </div>
+              <div class="equity-segmented" id="an-period-tabs" role="group" aria-label="Curve granularity">
+                <button type="button" data-period="daily">Daily</button>
+                <button type="button" data-period="weekly">Weekly</button>
+                <button type="button" class="active" data-period="overall">Overall</button>
+              </div>
+              <div class="equity-segmented" id="an-unit-tabs" role="group" aria-label="Metric unit">
+                <button type="button" class="active" data-unit="usd" id="an-unit-currency-btn">USD</button>
+                <button type="button" data-unit="r">R</button>
+              </div>
+            </div>
+          </div>
+          <div class="equity-subbar">
+            <div class="equity-period-nav" id="an-period-nav" hidden>
+              <button class="icon-btn" id="an-period-prev" type="button" aria-label="Previous period">←</button>
+              <span class="equity-period-label mono" id="an-period-label">—</span>
+              <input class="equity-date-picker" id="an-date-picker" type="date" aria-label="Jump to date"/>
+              <button class="icon-btn" id="an-period-next" type="button" aria-label="Next period">→</button>
+            </div>
+          </div>
+          <div class="equity-metrics-grid" id="an-equity-metrics"></div>
+          <div class="chart-wrap equity-chart-wrap" id="an-chart-wrap">
+            <div class="empty-state"><div class="empty-state-title">Loading chart…</div></div>
+          </div>
+        </section>
+
+        <section class="glass-panel panel analytics-stats-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="page-eyebrow">Advanced Statistics</div>
+              <h2 class="panel-title">Detailed execution ledger</h2>
+              <p class="panel-subtitle">Complete breakdown of profitability, directional accuracy, streaks, fees, and risk efficiency.</p>
+            </div>
+          </div>
+          <div class="analytics-ledger-grid" id="an-advanced-ledger"></div>
+        </section>
+      </section>
+
+      <!-- Tab 2: Periods -->
+      <section class="analytics-tab-panel" id="tab-periods" role="tabpanel" hidden>
+        <section class="glass-panel panel">
+          <div class="panel-heading">
+            <div>
+              <div class="page-eyebrow">Timeframes</div>
+              <h2 class="panel-title">Period performance comparison</h2>
+              <p class="panel-subtitle">Compare realized results across today, this week, this month, and all-time history.</p>
+            </div>
+          </div>
+          <div class="trade-table-wrap" id="an-periods-table-wrap"></div>
+        </section>
+
+        <section class="glass-panel panel">
+          <div class="panel-heading">
+            <div>
+              <div class="page-eyebrow">Monthly Trajectory</div>
+              <h2 class="panel-title">Monthly P&amp;L distribution</h2>
+              <p class="panel-subtitle">Realized profit and loss across your last 12 active trading months.</p>
+            </div>
+          </div>
+          <div class="analytics-monthly-chart" id="an-monthly-chart"></div>
+        </section>
+      </section>
+
+      <!-- Tab 3: Breakdowns (Symbols, Sessions, Weekday/Hour, Strategy & Discipline) -->
+      <section class="analytics-tab-panel" id="tab-breakdowns" role="tabpanel" hidden>
+        <section class="glass-panel panel">
+          <div class="panel-heading">
+            <div>
+              <div class="page-eyebrow">Accounts</div>
+              <h2 class="panel-title">Performance by trading account</h2>
+              <p class="panel-subtitle">Compare win rate, volume, and realized profit across connected broker and prop accounts.</p>
+            </div>
+          </div>
+          <div class="trade-table-wrap" id="an-accounts-table-wrap"></div>
+        </section>
+
+        <section class="glass-panel panel">
+          <div class="panel-heading">
+            <div>
+              <div class="page-eyebrow">Instruments</div>
+              <h2 class="panel-title">Performance by symbol</h2>
+              <p class="panel-subtitle">Win rate, volume, pips/points, profit factor, and net P&amp;L across traded instruments.</p>
+            </div>
+          </div>
+          <div class="trade-table-wrap" id="an-symbols-table-wrap"></div>
+        </section>
+
+        <section class="glass-panel panel">
+          <div class="panel-heading">
+            <div>
+              <div class="page-eyebrow">Market Hours</div>
+              <h2 class="panel-title">Trading session edge</h2>
+              <p class="panel-subtitle">Sydney, Tokyo, London, New York, and Other session profitability.</p>
+            </div>
+          </div>
+          <div class="trade-table-wrap" id="an-sessions-table-wrap"></div>
+        </section>
+
+        <div class="analytics-split-grid">
+          <section class="glass-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="panel-title">Day of week P&amp;L</h2>
+                <p class="panel-subtitle">Which weekdays generate your strongest expectancy</p>
+              </div>
+            </div>
+            <div class="analytics-bar-chart" id="an-weekday-chart"></div>
+          </section>
+          <section class="glass-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="panel-title">Hour of day P&amp;L</h2>
+                <p class="panel-subtitle">Grouped by your active analytics timezone</p>
+              </div>
+            </div>
+            <div class="analytics-bar-chart" id="an-hour-chart"></div>
+          </section>
+        </div>
+
+        <div class="analytics-split-grid">
+          <section class="glass-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="panel-title">Strategy performance</h2>
+                <p class="panel-subtitle">Results grouped by setup/strategy tag</p>
+              </div>
+            </div>
+            <div class="trade-table-wrap" id="an-strategy-table-wrap"></div>
+          </section>
+          <section class="glass-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="panel-title">Rule discipline &amp; mindset</h2>
+                <p class="panel-subtitle">How plan adherence impacts your bottom line</p>
+              </div>
+            </div>
+            <div class="trade-table-wrap" id="an-discipline-table-wrap"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom-Sheet Day Detail Drawer for Monthly P&L Calendar -->
+  <div class="an-cal-drawer-scrim" id="an-cal-drawer-scrim" hidden></div>
+  <aside class="an-cal-drawer" id="an-cal-drawer" role="dialog" aria-modal="true" aria-labelledby="an-cal-drawer-title" hidden>
+    <div class="an-cal-drawer-head">
+      <div class="an-cal-drawer-head-text">
+        <div class="tv-score-eyebrow-row">
+          <span class="page-eyebrow">Day Breakdown</span>
+          <span class="tv-example-badge" id="an-cal-drawer-example" hidden>EXAMPLE</span>
+        </div>
+        <h3 id="an-cal-drawer-title">—</h3>
+      </div>
+      <button class="icon-btn an-cal-drawer-close" id="an-cal-drawer-close" type="button" aria-label="Close day breakdown">×</button>
+    </div>
+    <div class="an-cal-drawer-body" id="an-cal-drawer-body"></div>
+  </aside>
+
+  <script src="/theme.js" defer></script>
+  <script src="/workspace.js" defer></script>
+  <script src="/day-detail.js" defer></script>
+  <script src="/analytics.js" defer></script>
+  <script src="/reminders.js" defer></script>
+</body>
+</html>

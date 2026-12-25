@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><script>(function(){var r=document.documentElement,k="trade-vera-theme",d="dark",t=null;try{t=localStorage.getItem(k);if(localStorage.getItem("trade-vera-sidebar-collapsed")==="1")r.dataset.sidebarCollapsed="true"}catch(e){}r.dataset.theme=t||d}())</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f5f6f8" name="theme-color"/>
+<meta content="Trade Vera Backtesting workspace with a customizable TradingView Advanced Chart and illustrative paper-trading tools." name="description"/>
+<title>Backtesting — Trade Vera</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="/trade-vera-logo.webp" rel="icon" type="image/png"/>
+<link href="/workspace.css" rel="stylesheet"/>
+<link href="/backtesting.css" rel="stylesheet"/>
+</head>
+<body data-page="backtesting" data-theme-default="dark">
+<div class="app-shell">
+<div class="mobile-topbar"><a class="brand" href="/"><span class="brand-mark"><img alt="" class="brand-logo" src="/trade-vera-logo.webp"/></span><span>Trade Vera</span></a><button aria-label="Open menu" class="mobile-menu-btn" data-menu-toggle="" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button></div>
+<aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="sidebar-brand-link" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="sidebar-brand-text">Trade Vera</span></a>
+        <button class="sidebar-mobile-close" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sidebar-actions">
+        <a class="sidebar-add-trade" href="/journal.html?open=1" data-sidebar-add-trade data-tooltip="Add Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-label">Add Trade</span></a>
+        <a class="sidebar-broker-spotlight" href="/broker-integration.html" data-tooltip="Broker Integration"><span class="spotlight-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="nav-label">Broker Integration</span></a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <a href="/dashboard.html" data-tooltip="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg><span class="nav-label">Dashboard</span></a>
+        <a href="/analytics.html" data-tooltip="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg><span class="nav-label">Analytics</span></a>
+        <a href="/journal.html" data-tooltip="Journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg><span class="nav-label">Journal</span></a>
+        <a href="/playbook.html" data-tooltip="Playbook"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg><span class="nav-label">Playbook</span></a>
+        <a href="/risk-tools.html" data-tooltip="Risk Calculator"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg><span class="nav-label">Risk Calculator</span></a>
+        <a class="active" aria-current="page" href="/backtesting.html" data-tooltip="Charting"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg><span class="nav-label">Charting</span></a>
+        <a href="/settings.html" data-tooltip="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span class="nav-label">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" data-user-avatar>T</span>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" data-user-name>Trader</div>
+              <div class="sidebar-user-email" data-user-email></div>
+            </div>
+          </div>
+          <button class="logout-link" data-logout data-tooltip="Sign out" type="button" aria-label="Sign out" title="Sign out"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 18L8.5 12l6-6"/></svg></button>
+      </div>
+    </aside>
+<div class="sidebar-scrim"></div>
+<main class="main-content backtesting-main">
+<nav aria-label="Backtesting sections" class="bt-topnav">
+<div class="bt-topnav-links">
+<a href="/dashboard.html">Dashboard</a>
+<a href="/journal.html">Trading Journal</a>
+<a aria-current="page" class="active" href="/backtesting.html">Charting</a>
+<a href="#analytics">Analytics</a>
+</div>
+<a aria-label="Open account dashboard" class="bt-profile" href="/dashboard.html">
+<span class="bt-profile-avatar">P</span>
+<span class="bt-profile-copy"><strong>Preview Trader</strong><small>UI-only demo</small></span>
+<span aria-hidden="true" class="bt-profile-caret">⌄</span>
+</a>
+</nav>
+<header class="bt-page-heading">
+<div><div class="page-eyebrow">TRADE VERA / TEST LAB</div><h1>Backtesting <span>workspace</span></h1><p>Analyze live markets with TradingView’s chart controls, then record illustrative paper-trade setups.</p></div>
+<div class="bt-prototype-badge"><i></i> Frontend prototype</div>
+</header>
+<section aria-label="Chart and trading workspace" class="bt-workspace-grid">
+<div class="bt-chart-column">
+<section aria-label="Live market chart and historical bar replay" class="bt-chart-card glass-panel" id="chart-workspace">
+<div class="bt-chart-intro">
+<div><div class="page-eyebrow">TRADE VERA / MARKET WORKSPACE</div><h2>Market chart</h2><p>Switch between TradingView’s live chart and a separate, data-backed historical replay.</p></div>
+<div aria-label="Open full chart platforms" class="bt-provider-links">
+<a class="bt-provider-link-primary" href="https://www.tradingview.com/chart/?symbol=BINANCE%3ABTCUSDT" rel="noopener noreferrer" target="_blank">Open full TradingView <span aria-hidden="true">↗</span></a>
+<a href="https://thefreechart.com/chart" rel="noopener noreferrer" target="_blank">Open The Free Chart <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div aria-label="Chart mode" class="bt-chart-mode-switch" role="tablist">
+<button aria-controls="live-chart-panel" aria-selected="true" class="active" data-chart-mode="live" id="chart-mode-live" role="tab" tabindex="0" type="button"><span class="bt-mode-dot live"></span>Live chart <small>TradingView</small></button>
+<button aria-controls="replay-chart-panel" aria-selected="false" data-chart-mode="replay" id="chart-mode-replay" role="tab" tabindex="-1" type="button"><span class="bt-mode-dot replay"></span>Bar Replay <small>Historical</small></button>
+<span class="bt-mode-scope" id="chart-mode-scope">Live market · TradingView feed</span>
+</div>
+<section aria-labelledby="chart-mode-live" class="bt-chart-mode-panel" id="live-chart-panel" role="tabpanel" tabindex="0">
+<div class="bt-live-market-meta">
+<div><span class="page-eyebrow">TRADINGVIEW ADVANCED CHART</span><p>BTC / USDT · Binance · 15-minute default. Use the chart’s own controls to search symbols, change intervals, add studies and draw.</p></div>
+</div>
+<div class="bt-live-market-frame" id="live-market-frame">
+<div class="bt-live-chart-status" id="live-chart-status" role="status">Connecting to TradingView’s hosted chart…</div>
+<tv-advanced-chart allow-symbol-change="" aria-label="TradingView Advanced Chart for BTC / USDT" chart-type="candles" compare-symbols='[{"symbol":"BINANCE:ETHUSDT","position":"SameScale"}]' id="live-market-chart" interval="15" show-date-ranges="" show-details="" show-drawing-toolbar="" show-hotlist="" show-popup-button="" symbol="BINANCE:BTCUSDT" theme="light" timezone="Etc/UTC" watchlist="BINANCE:BTCUSDT,BINANCE:ETHUSDT,BINANCE:SOLUSDT"></tv-advanced-chart>
+</div>
+<div class="bt-live-chart-disclaimer">
+<span>The embedded chart uses TradingView’s widget data, not your TradingView account subscription. Paid plan features and data entitlements do not transfer into embeds.</span>
+<span>Market-data coverage and timing vary by venue. Add indicators with TradingView’s controls; the widget cannot host Pine scripts or strategies. The embed cannot change your account candle colors or saved drawing-tool favorites.</span>
+<span>Chart only · no trades are placed.</span>
+</div>
+</section>
+<section aria-labelledby="chart-mode-replay" class="bt-chart-mode-panel bt-replay-panel" hidden="" id="replay-chart-panel" role="tabpanel" tabindex="0">
+<div class="bt-replay-toolbar">
+<div class="bt-replay-market-controls">
+<label class="bt-replay-select"><span>Market</span><select aria-label="Replay market" id="replay-symbol"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="SOLUSDT">SOL / USDT</option></select></label>
+<label class="bt-replay-select"><span>Interval</span><select aria-label="Replay interval" id="replay-interval"><option value="1m">1m</option><option value="5m">5m</option><option selected="" value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1d">1D</option></select></label>
+<span class="bt-replay-source-pill"><i></i>Binance Spot</span>
+</div>
+<div class="bt-replay-toolbar-actions">
+<button class="bt-replay-action" id="replay-refresh" title="Fetch the latest historical candles" type="button">Refresh candles</button>
+<div class="bt-replay-popover-anchor"><button aria-controls="replay-style-popover" aria-expanded="false" class="bt-replay-action" id="replay-style-toggle" type="button">Candle colors</button>
+<div class="bt-replay-popover" hidden="" id="replay-style-popover">
+<strong>Replay candle colors</strong><label><span>Rising</span><input aria-label="Rising candle color" id="replay-up-color" type="color" value="#169b73"/></label><label><span>Falling</span><input aria-label="Falling candle color" id="replay-down-color" type="color" value="#df6157"/></label><button id="replay-color-reset" type="button">Reset colors</button>
+</div>
+</div>
+<div class="bt-replay-popover-anchor"><button aria-controls="replay-favorites-popover" aria-expanded="false" class="bt-replay-action" id="replay-favorites-toggle" type="button">Favorite tools <span aria-hidden="true">☆</span></button>
+<div class="bt-replay-popover bt-tool-favorites-popover" hidden="" id="replay-favorites-popover">
+<strong>Favorite drawing tools</strong><p>Pin tools to the replay chart’s quick bar.</p>
+<label><input checked="" data-tool-favorite="trendline" type="checkbox"/><span>Trend line</span></label><label><input checked="" data-tool-favorite="horizontal" type="checkbox"/><span>Horizontal line</span></label><label><input data-tool-favorite="vertical" type="checkbox"/><span>Vertical line</span></label><label><input checked="" data-tool-favorite="rectangle" type="checkbox"/><span>Rectangle</span></label>
+</div>
+</div>
+</div>
+</div>
+<div class="bt-replay-tools-row"><span class="bt-replay-tools-caption">FAVORITES</span><button aria-pressed="true" class="bt-replay-tool-select active" data-replay-tool="cursor" id="replay-select-tool" type="button">Pointer</button><div aria-label="Favorite drawing tools" class="bt-replay-favorites" id="replay-favorites"></div><span class="bt-replay-active-tool" id="replay-active-tool">Select a tool</span></div>
+<div class="bt-replay-quote-row"><div><strong id="replay-market-label">BTC / USDT</strong><span class="bt-replay-market-source">Binance Spot · historical candles</span></div><div aria-label="Current candle OHLC" class="bt-replay-ohlc"><span>O <b id="replay-open">—</b></span><span>H <b id="replay-high">—</b></span><span>L <b id="replay-low">—</b></span><span>C <b id="replay-close">—</b></span></div><time id="replay-candle-time">Loading candle data…</time></div>
+<div class="bt-replay-chart-wrap" id="replay-chart-wrap"><div aria-label="Historical market replay chart" id="replay-chart-host"></div><svg aria-hidden="true" id="replay-drawing-layer"></svg><div class="bt-replay-data-status" hidden="" id="replay-data-status" role="status"></div></div>
+<div class="bt-replay-attribution"><span id="replay-data-line">Historical market data · Binance Spot · UTC</span><a href="https://tradingview.github.io/lightweight-charts/" rel="noopener noreferrer" target="_blank">Chart by TradingView Lightweight Charts™</a></div>
+<div aria-label="Historical bar replay controls" class="bt-replay-player">
+<div class="bt-replay-player-buttons"><button aria-label="Jump to first available candle" id="replay-start" title="Jump to start" type="button">|◀</button><button aria-label="Step back one candle" id="replay-previous" title="Previous candle" type="button">◀</button><button aria-label="Play replay" aria-pressed="false" class="bt-replay-play" id="replay-play" type="button">▶ <span>Play</span></button><button aria-label="Step forward one candle" id="replay-next" title="Next candle" type="button">▶</button></div>
+<label class="bt-replay-speed"><span>Speed</span><select aria-label="Replay speed" id="replay-speed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label>
+<div class="bt-replay-timeline"><div class="bt-replay-timeline-labels"><span id="replay-start-time">—</span><strong id="replay-progress-label">Fetch candles to start replay</strong><span id="replay-end-time">—</span></div><input aria-label="Seek to a historical candle" disabled="" id="replay-scrubber" max="0" min="0" type="range" value="0"/><div aria-hidden="true" class="bt-replay-timeline-track"><i id="replay-progress-fill"></i></div></div>
+</div>
+<p class="bt-replay-disclosure">Custom Trade Vera replay of closed Binance Spot candles, not TradingView’s official Bar Replay. Up to 1,000 historical bars are fetched directly from Binance in your browser. Candle colors, drawings and favorite tools are saved locally and apply to this replay only; they do not alter the TradingView embed or your account. No exchange account is used and no orders are placed.</p>
+</section>
+</section>
+<section aria-labelledby="analytics-title" class="bt-analytics-section" id="analytics">
+<div class="bt-section-heading"><div><div class="page-eyebrow">STRATEGY SNAPSHOT</div><h2 id="analytics-title">Performance overview</h2><p class="bt-analytics-caption">Illustrative sample figures · not connected to the live chart</p></div><span class="bt-demo-tag">DEMO FIGURES</span></div>
+<div aria-label="Headline performance metrics" class="bt-metric-grid bt-metric-grid-primary">
+<article class="bt-metric-card bt-metric-primary-card"><span>Net P&amp;L</span><strong class="positive">+$2,460</strong><small>Illustrative sample</small></article>
+<article class="bt-metric-card bt-metric-primary-card"><span>Win rate</span><strong>54.7%</strong><small>70 wins · 58 losses</small></article>
+<article class="bt-metric-card bt-metric-primary-card"><span>Profit factor</span><strong>1.42</strong><small>Gross profit ÷ gross loss</small></article>
+<article class="bt-metric-card bt-metric-primary-card"><span>Max drawdown</span><strong class="negative">−6.2%</strong><small>Illustrative sample</small></article>
+</div>
+<div aria-label="Supporting sample metrics" class="bt-metric-secondary-grid">
+<article class="bt-metric-secondary-card"><span>Total trades</span><strong>128</strong><small>Illustrative trades</small></article>
+<article class="bt-metric-secondary-card"><span>Average reward / risk</span><strong>1.8R</strong><small>Illustrative sample</small></article>
+</div>
+</section>
+<section aria-label="Backtesting results panel" class="bt-bottom-card glass-panel">
+<div class="bt-bottom-heading"><div><div class="page-eyebrow">SESSION DETAILS</div><h2>Results &amp; journal</h2></div><span class="bt-demo-tag">DEMO ONLY</span></div>
+<div aria-label="Backtest data panels" class="bt-bottom-tabs" role="tablist">
+<button aria-controls="bottom-panel-content" aria-selected="true" class="active" data-bottom-tab="positions" id="bottom-tab-positions" role="tab" tabindex="0" type="button">Open positions <span>2</span></button>
+<button aria-controls="bottom-panel-content" aria-selected="false" data-bottom-tab="orders" id="bottom-tab-orders" role="tab" tabindex="-1" type="button">Orders <span id="orders-count">3</span></button>
+<button aria-controls="bottom-panel-content" aria-selected="false" data-bottom-tab="history" id="bottom-tab-history" role="tab" tabindex="-1" type="button">Trade history</button>
+<button aria-controls="bottom-panel-content" aria-selected="false" data-bottom-tab="performance" id="bottom-tab-performance" role="tab" tabindex="-1" type="button">Performance</button>
+<button aria-controls="bottom-panel-content" aria-selected="false" data-bottom-tab="journal" id="bottom-tab-journal" role="tab" tabindex="-1" type="button">Trading journal</button>
+</div>
+<div aria-labelledby="bottom-tab-positions" class="bt-tab-panel" id="bottom-panel-content" role="tabpanel" tabindex="0"></div>
+</section>
+</div>
+<aside aria-label="Trading and session controls" class="bt-right-rail">
+<section aria-labelledby="ticket-title" class="bt-ticket-card glass-panel">
+<div class="bt-panel-heading"><div><div class="page-eyebrow">PAPER SIMULATION</div><h2 id="ticket-title">Example trade setup</h2></div><span class="bt-ticket-status">UI preview</span></div>
+<div aria-label="Trade direction" class="bt-side-switch" role="group"><button aria-pressed="true" class="active" data-side="long" type="button">Buy / Long</button><button aria-pressed="false" data-side="short" type="button">Sell / Short</button></div>
+<div class="bt-ticket-fields">
+<label class="bt-field"><span>Entry price</span><input id="entry-price" inputmode="decimal" step="any" type="number" value="1.08420"/></label>
+<div class="bt-field-row"><label class="bt-field"><span>Stop-loss</span><input id="stop-price" inputmode="decimal" step="any" type="number" value="1.08120"/></label><label class="bt-field"><span>Take-profit</span><input id="target-price" inputmode="decimal" step="any" type="number" value="1.09020"/></label></div>
+<div class="bt-field-row"><label class="bt-field"><span>Position size</span><div class="bt-input-unit"><input id="position-size" inputmode="decimal" min="0.01" step="0.01" type="number" value="0.25"/><small>lots</small></div></label><label class="bt-field"><span>Risk target</span><div class="bt-input-unit"><input id="risk-percent" inputmode="decimal" max="10" min="0.1" step="0.1" type="number" value="1"/><small>%</small></div></label></div>
+<label class="bt-field"><span>Demo account balance</span><div class="bt-input-unit"><input id="account-balance" inputmode="decimal" min="100" step="100" type="number" value="10000"/><small>USD</small></div></label>
+</div>
+<div class="bt-ticket-summary"><div><span>Estimated risk</span><strong id="estimated-risk">—</strong></div><div><span>Risk / reward</span><strong id="risk-reward">—</strong></div><div><span>Risk at target</span><strong id="risk-target-amount">—</strong></div></div>
+<p class="bt-ticket-note">Illustrative EUR/USD calculation only; it is not linked to the live chart. No orders are sent or executed.</p>
+<button class="bt-demo-order" id="add-demo-order" type="button">Add paper-trade preview</button>
+</section>
+<section aria-labelledby="sessions-title" class="bt-sessions-card glass-panel">
+<div class="bt-panel-heading"><div><div class="page-eyebrow">LOCAL WORKSPACE</div><h2 id="sessions-title">Saved chart presets</h2></div><button aria-expanded="false" class="bt-new-session" id="new-session-toggle" type="button">+ New</button></div>
+<form class="bt-session-form" hidden="" id="session-form">
+<label class="bt-field"><span>Preset name</span><input id="session-name" maxlength="48" placeholder="e.g. BTC / USDT intraday" required="" type="text"/></label>
+<div class="bt-field-row"><label class="bt-field"><span>Symbol</span><select id="session-symbol"><option value="BINANCE:BTCUSDT">BTC / USDT · Binance</option><option value="BINANCE:ETHUSDT">ETH / USDT · Binance</option><option value="BINANCE:SOLUSDT">SOL / USDT · Binance</option><option value="OANDA:EURUSD">EUR / USD · OANDA</option><option value="OANDA:GBPUSD">GBP / USD · OANDA</option><option value="OANDA:USDJPY">USD / JPY · OANDA</option><option value="OANDA:XAUUSD">Gold · OANDA</option></select></label><label class="bt-field"><span>Timeframe</span><select id="session-timeframe"><option value="1">1 minute</option><option value="5">5 minutes</option><option selected="" value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option><option value="D">1 day</option></select></label></div>
+<div class="bt-session-form-actions"><button class="bt-tool-button" id="cancel-session" type="button">Cancel</button><button class="bt-save-session" type="submit">Save chart preset</button></div>
+</form>
+<div class="bt-session-list" id="session-list"></div>
+<p class="bt-local-note">Saved in this browser only. No account sync yet.</p>
+</section>
+</aside>
+</section>
+<footer class="bt-page-footer"><span>Trade Vera Backtesting · frontend prototype</span><span>TradingView widget data is external; paper-trade examples and analytics are illustrative.</span><a href="/third-party-notices.html">Third-party notices</a></footer>
+</main>
+</div>
+<script defer="" src="/vendor/lightweight-charts.standalone.production.js"></script>
+<script defer="" src="/chart-replay.js"></script>
+<script defer="" src="/backtesting.js"></script>
+<script defer="" src="/theme.js"></script><script defer="" src="/workspace.js"></script><script defer="" src="/reminders.js"></script></body>
+</html>

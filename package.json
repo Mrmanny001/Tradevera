@@ -1,0 +1,16 @@
+{
+  "name": "trade-vera-landing-page",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Trade Vera landing page and account onboarding",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "mysql2": "^3.14.1"
+  }
+}

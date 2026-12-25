@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#08090b"/><title>Playbook — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high" /><link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/><script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"light",t=null;try{t=localStorage.getItem(k);if(localStorage.getItem("trade-vera-sidebar-collapsed")==="1")r.dataset.sidebarCollapsed="true"}catch(e){}r.dataset.theme=t||d}())</script><link rel="stylesheet" href="/workspace.css"/><link rel="stylesheet" href="/playbook.css"/>
+</head>
+<body data-theme-default="dark" data-page="playbook">
+  <div class="app-shell">
+    <div class="mobile-topbar"><a class="brand" href="/"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span>Trade Vera</span></a><button class="mobile-menu-btn" type="button" data-menu-toggle aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="sidebar-brand-link" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="sidebar-brand-text">Trade Vera</span></a>
+        <button class="sidebar-mobile-close" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sidebar-actions">
+        <a class="sidebar-add-trade" href="/journal.html?open=1" data-sidebar-add-trade data-tooltip="Add Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-label">Add Trade</span></a>
+        <a class="sidebar-broker-spotlight" href="/broker-integration.html" data-tooltip="Broker Integration"><span class="spotlight-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="nav-label">Broker Integration</span></a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <a href="/dashboard.html" data-tooltip="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg><span class="nav-label">Dashboard</span></a>
+        <a href="/analytics.html" data-tooltip="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg><span class="nav-label">Analytics</span></a>
+        <a href="/journal.html" data-tooltip="Journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg><span class="nav-label">Journal</span></a>
+        <a class="active" aria-current="page" href="/playbook.html" data-tooltip="Playbook"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg><span class="nav-label">Playbook</span></a>
+        <a href="/risk-tools.html" data-tooltip="Risk Calculator"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg><span class="nav-label">Risk Calculator</span></a>
+        <a href="https://tvbacktest-6zctscjq.manus.space/" target="_blank" rel="noopener noreferrer" data-tooltip="Charting"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg><span class="nav-label">Charting</span></a>
+        <a href="/settings.html" data-tooltip="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span class="nav-label">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" data-user-avatar>T</span>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" data-user-name>Trader</div>
+              <div class="sidebar-user-email" data-user-email></div>
+            </div>
+          </div>
+          <button class="logout-link" data-logout data-tooltip="Sign out" type="button" aria-label="Sign out" title="Sign out"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 18L8.5 12l6-6"/></svg></button>
+      </div>
+    </aside><div class="sidebar-scrim"></div>
+    <main class="main-content playbook-main">
+      <div class="page-header"><div><div class="page-eyebrow">Visual review</div><h1 class="page-title">Your <span>Playbook</span></h1><p class="page-subtitle">Study the decisions behind your trades, not just the outcome.</p></div><a class="btn btn-primary" href="/journal.html?open=1">+ Log a trade</a></div>
+      <section class="playbook-intro glass-panel"><div><div class="panel-tag">Record → Review → Refine</div><h2>Build a library of repeatable decisions.</h2><p>Every Before and After image you save in the Journal becomes a visual example you can revisit.</p></div><div class="playbook-stats" aria-label="Playbook summary"><div><strong id="visual-trades">—</strong><span>visual trades</span></div><div><strong id="before-count">—</strong><span>before charts</span></div><div><strong id="after-count">—</strong><span>after charts</span></div></div></section>
+      <div class="playbook-toolbar"><div class="filter-chip-group" id="playbook-outcomes"><button class="filter-chip active" data-outcome="all" type="button">All</button><button class="filter-chip" data-outcome="win" type="button">Wins</button><button class="filter-chip" data-outcome="loss" type="button">Losses</button><button class="filter-chip" data-outcome="open" type="button">Open</button></div><div class="playbook-filters"><input class="search-input" id="playbook-search" type="search" placeholder="Search pair or strategy…" aria-label="Search pair or strategy"/><select id="playbook-direction" aria-label="Filter by direction"><option value="all">All directions</option><option value="long">Long only</option><option value="short">Short only</option></select></div></div>
+      <section id="playbook-grid" class="playbook-grid" aria-live="polite"><div class="empty-state"><div class="empty-state-title">Loading your playbook</div></div></section>
+    </main>
+  </div>
+  <div class="modal-overlay" id="playbook-modal" role="dialog" aria-modal="true" aria-labelledby="playbook-modal-title"><div class="glass-panel playbook-modal"><div class="modal-header"><div><div class="page-eyebrow">Trade review</div><h2 id="playbook-modal-title">Trade</h2></div><button class="icon-btn" id="playbook-modal-close" type="button" aria-label="Close review">×</button></div><div id="playbook-modal-body"></div></div></div>
+  <div class="playbook-lightbox" id="playbook-lightbox" role="dialog" aria-modal="true" aria-labelledby="playbook-lightbox-caption" hidden><button class="playbook-lightbox-close" id="playbook-lightbox-close" type="button" aria-label="Close full-size image">×</button><figure><img id="playbook-lightbox-image" alt=""/><figcaption id="playbook-lightbox-caption"></figcaption></figure></div>
+  <script src="/workspace.js" defer></script><script src="/playbook.js" defer></script>
+<script src="/theme.js" defer></script><script src="/reminders.js" defer></script></body>
+</html>

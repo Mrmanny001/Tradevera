@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0B0B0D"/>
+  <meta name="description" content="Guided 3-step CSV trade import for Trade Vera with official broker export guides, column mapping, and duplicate protection."/>
+  <title>Import Trades — Trade Vera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="/trade-vera-logo.webp" fetchpriority="high"/>
+  <link rel="icon" href="/trade-vera-logo.webp" type="image/webp"/>
+  <script>(function(){var r=document.documentElement,k="trade-vera-theme",d=r.dataset.themeDefault||"dark",t=null;try{t=localStorage.getItem(k);if(localStorage.getItem("trade-vera-sidebar-collapsed")==="1")r.dataset.sidebarCollapsed="true"}catch(e){}r.dataset.theme=t||d}())</script>
+  <link rel="stylesheet" href="/workspace.css"/>
+</head>
+<body data-theme-default="dark" data-page="import-trades">
+  <div class="app-shell">
+    <div class="mobile-topbar">
+      <a class="brand" href="/"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span>Trade Vera</span></a>
+      <button class="mobile-menu-btn" type="button" data-menu-toggle aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a class="sidebar-brand-link" href="/dashboard.html"><span class="brand-mark"><img class="brand-logo" src="/trade-vera-logo.webp" alt=""/></span><span class="sidebar-brand-text">Trade Vera</span></a>
+        <button class="sidebar-mobile-close" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sidebar-actions">
+        <a class="sidebar-add-trade" href="/journal.html?open=1" data-sidebar-add-trade data-tooltip="Add Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-label">Add Trade</span></a>
+        <a class="sidebar-broker-spotlight" href="/broker-integration.html" data-tooltip="Broker Integration"><span class="spotlight-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="nav-label">Broker Integration</span></a>
+      </div>
+      <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <a href="/dashboard.html" data-tooltip="Dashboard"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"/></svg><span class="nav-label">Dashboard</span></a>
+        <a href="/analytics.html" data-tooltip="Analytics"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="11" width="4.2" height="9" rx="1.6"/><rect x="9.9" y="5" width="4.2" height="15" rx="1.6"/><rect x="15.8" y="8.5" width="4.2" height="11.5" rx="1.6"/></svg><span class="nav-label">Analytics</span></a>
+        <a href="/journal.html" data-tooltip="Journal"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-13Zm3.5 2.7a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h5.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Zm0 4a.9.9 0 0 1 .9-.9h3.2a.9.9 0 1 1 0 1.8H9.4a.9.9 0 0 1-.9-.9Z"/></svg><span class="nav-label">Journal</span></a>
+        <a href="/playbook.html" data-tooltip="Playbook"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 5A2.5 2.5 0 0 1 7 2.5h10A2.5 2.5 0 0 1 19.5 5v15.2a.8.8 0 0 1-1.26.65L12 16.5l-6.24 4.35A.8.8 0 0 1 4.5 20.2V5ZM12 5.6l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 11.46l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37L12 5.6Z"/></svg><span class="nav-label">Playbook</span></a>
+        <a href="/risk-tools.html" data-tooltip="Risk Calculator"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 3.2a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Zm0 2.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0 2.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg><span class="nav-label">Risk Calculator</span></a>
+        <a href="https://tvbacktest-6zctscjq.manus.space/" target="_blank" rel="noopener noreferrer" data-tooltip="Charting"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 4A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 4h-15Zm13.2 4.7a1 1 0 0 1 1.4 1.4l-4.2 4.2a1 1 0 0 1-1.38.03l-2.3-2.12-3.4 3.4a1 1 0 1 1-1.42-1.42l4.08-4.08a1 1 0 0 1 1.39-.02l2.31 2.13 3.52-3.52Z"/></svg><span class="nav-label">Charting</span></a>
+        <a href="/settings.html" data-tooltip="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.32 2.34a1.75 1.75 0 0 1 3.36 0l.33 1.15a1.5 1.5 0 0 0 2.02.98l1.1-.47a1.75 1.75 0 0 1 2.38 2.38l-.47 1.1a1.5 1.5 0 0 0 .98 2.02l1.15.33a1.75 1.75 0 0 1 0 3.36l-1.15.33a1.5 1.5 0 0 0-.98 2.02l.47 1.1a1.75 1.75 0 0 1-2.38 2.38l-1.1-.47a1.5 1.5 0 0 0-2.02.98l-.33 1.15a1.75 1.75 0 0 1-3.36 0l-.33-1.15a1.5 1.5 0 0 0-2.02-.98l-1.1.47a1.75 1.75 0 0 1-2.38-2.38l.47-1.1a1.5 1.5 0 0 0-.98-2.02l-1.15-.33a1.75 1.75 0 0 1 0-3.36l1.15-.33a1.5 1.5 0 0 0 .98-2.02l-.47-1.1a1.75 1.75 0 0 1 2.38-2.38l1.1.47a1.5 1.5 0 0 0 2.02-.98l.33-1.15ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span class="nav-label">Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <div class="sidebar-user">
+            <span class="sidebar-avatar" data-user-avatar>T</span>
+            <div class="sidebar-user-meta">
+              <div class="sidebar-user-name" data-user-name>Trader</div>
+              <div class="sidebar-user-email" data-user-email></div>
+            </div>
+          </div>
+          <button class="logout-link" data-logout data-tooltip="Sign out" type="button" aria-label="Sign out" title="Sign out"><svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+        </div>
+        <button class="sidebar-collapse-btn" type="button" data-sidebar-collapse aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 18L8.5 12l6-6"/></svg></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim"></div>
+
+    <main class="main-content ci-page">
+      <!-- Compact Top Header -->
+      <header class="ci-header">
+        <div class="ci-header-copy">
+          <h1 class="ci-title">Import Trades</h1>
+          <p class="ci-subtitle">Free CSV &amp; statement import with duplicate protection.</p>
+        </div>
+        <div class="ci-header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch theme">
+            <svg class="theme-icon theme-icon-sun" data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+            <svg class="theme-icon theme-icon-moon" data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.6 8.6 0 1 0 11.4 11.4Z"/></svg>
+            <span class="sr-only" data-theme-label>Dark</span>
+          </button>
+          <a class="btn ci-header-link" href="/broker-integration.html">Broker Auto-Sync</a>
+          <a class="btn ci-header-link" href="/journal.html">Open Journal</a>
+        </div>
+      </header>
+
+      <!-- Compact 3-Step Wizard Stepper -->
+      <nav class="ci-stepper" aria-label="CSV import steps">
+        <button type="button" class="ci-step is-active" data-wizard-step="1" aria-current="step">
+          <span class="ci-step-num" data-step-badge="1">1</span>
+          <span class="ci-step-label">Broker</span>
+        </button>
+        <span class="ci-step-connector" aria-hidden="true"></span>
+        <button type="button" class="ci-step" data-wizard-step="2">
+          <span class="ci-step-num" data-step-badge="2">2</span>
+          <span class="ci-step-label">Export Guide</span>
+        </button>
+        <span class="ci-step-connector" aria-hidden="true"></span>
+        <button type="button" class="ci-step" data-wizard-step="3">
+          <span class="ci-step-num" data-step-badge="3">3</span>
+          <span class="ci-step-label">Upload &amp; Import</span>
+        </button>
+      </nav>
+
+      <!-- Post-Commit Success Banner -->
+      <section class="ci-card import-summary-banner" id="import-commit-summary" hidden aria-live="polite"></section>
+
+      <!-- STEP 1: Choose Broker / Platform -->
+      <section class="ci-card ci-step-panel" id="wizard-step-1" aria-labelledby="step1-title">
+        <div class="ci-step-intro">
+          <h2 class="ci-step-heading" id="step1-title">Where are your trades?</h2>
+          <p class="ci-step-copy">Pick your broker or platform — we&rsquo;ll show exact export steps and map your columns automatically.</p>
+        </div>
+
+        <!-- Search Broker -->
+        <div class="ci-search-wrap">
+          <svg class="ci-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="ci-search-input" id="broker-search" type="search" placeholder="Search broker or platform (Exness, MT5, FTMO, cTrader…)" autocomplete="off" aria-label="Search broker or platform"/>
+          <button class="ci-search-clear" id="broker-search-clear" type="button" hidden>Clear</button>
+        </div>
+
+        <!-- Optional Compact Target Account Bar -->
+        <div class="ci-account-bar">
+          <label class="ci-account-label" for="import-target-account">Route to</label>
+          <select id="import-target-account" class="ci-account-select" aria-label="Target trading account">
+            <option value="">Unassigned (use broker / file currency)</option>
+          </select>
+          <button class="btn ci-new-acct-btn" id="step1-new-account-btn" type="button">+ New Account</button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="ci-cat-tabs" id="broker-cat-tabs" role="tablist" aria-label="Broker categories">
+          <button class="ci-cat-tab is-active" type="button" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button class="ci-cat-tab" type="button" data-cat="Platform" role="tab" aria-selected="false">Platforms</button>
+          <button class="ci-cat-tab" type="button" data-cat="Broker" role="tab" aria-selected="false">Brokers</button>
+          <button class="ci-cat-tab" type="button" data-cat="Prop Firm" role="tab" aria-selected="false">Prop Firms</button>
+          <button class="ci-cat-tab" type="button" data-cat="Custom" role="tab" aria-selected="false">Universal</button>
+        </div>
+
+        <!-- Primary Broker / Platform Cards -->
+        <div class="ci-broker-grid" id="broker-grid"></div>
+
+        <!-- Migrating from Another Journal -->
+        <div class="ci-migrate-section" id="migrate-section">
+          <div class="ci-migrate-heading">Migrating from another journal?</div>
+          <div class="ci-broker-grid ci-migrate-grid" id="migrate-grid"></div>
+        </div>
+
+        <!-- Collapsible Manage Trading Accounts (preserves existing multi-account ledger cards) -->
+        <details class="ci-accounts-drawer" id="accounts-drawer">
+          <summary class="ci-accounts-summary">
+            <span>Manage trading accounts (<strong id="accounts-count-label">0</strong>)</span>
+            <button class="btn ci-mini-btn" id="new-account-btn" type="button">+ New</button>
+          </summary>
+          <div class="ci-accounts-drawer-body">
+            <div class="import-accounts-grid" id="accounts-grid">
+              <div class="empty-state">Loading trading accounts…</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="ci-step-footer">
+          <span class="ci-selection-note" id="step1-selection-note">Selected: <strong>MetaTrader 5</strong></span>
+          <button class="btn btn-primary ci-next-btn" id="step1-continue-btn" type="button">Continue to Export Guide</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Broker-Specific Export Instructions -->
+      <section class="ci-card ci-step-panel" id="wizard-step-2" aria-labelledby="step2-title" hidden>
+        <div class="ci-selected-bar" id="step2-selected-bar">
+          <div class="ci-selected-id">
+            <span class="ci-logo-badge" id="step2-logo-badge"></span>
+            <div>
+              <strong id="step2-broker-name">MetaTrader 5</strong>
+              <span id="step2-broker-meta">Platform · CSV / Statement</span>
+            </div>
+          </div>
+          <button class="btn ci-change-btn" id="step2-change-broker-btn" type="button">Change</button>
+        </div>
+
+        <div class="ci-step-intro">
+          <h2 class="ci-step-heading" id="step2-title">Get your MetaTrader 5 export</h2>
+          <p class="ci-step-copy" id="step2-copy">Follow these steps to download your trade history file, then upload it in the next step.</p>
+        </div>
+
+        <!-- Dynamic numbered export steps -->
+        <div id="broker-hint-box" class="ci-guide-wrap"></div>
+
+        <div class="ci-step-footer">
+          <button class="btn btn-secondary ci-back-btn" id="step2-back-btn" type="button">Back</button>
+          <button class="btn btn-primary ci-next-btn" id="step2-continue-btn" type="button">Continue to Upload</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Drag-and-Drop Upload + Existing Parser / Mapping / Preview -->
+      <section class="ci-card ci-step-panel" id="wizard-step-3" aria-labelledby="step3-title" hidden>
+        <div class="ci-selected-bar">
+          <div class="ci-selected-id">
+            <span class="ci-logo-badge" id="step3-logo-badge"></span>
+            <div>
+              <strong id="step3-broker-name">MetaTrader 5</strong>
+              <span id="step3-account-meta">File Upload · Unassigned</span>
+            </div>
+          </div>
+          <button class="btn ci-change-btn" id="step3-change-broker-btn" type="button">Change</button>
+        </div>
+
+        <div class="ci-step-intro">
+          <h2 class="ci-step-heading" id="step3-title">Upload your MetaTrader 5 export</h2>
+          <p class="ci-step-copy">Upload your broker CSV to parse, skip duplicates, and save trades straight to your journal.</p>
+        </div>
+
+        <!-- Prominent Dashed Dropzone -->
+        <label class="ci-dropzone" id="csv-dropzone">
+          <input id="csv-file-input" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain,text/tab-separated-values"/>
+          <span class="ci-dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <strong class="ci-dropzone-title" id="dropzone-title">Drop your MetaTrader 5 CSV here</strong>
+          <span class="ci-dropzone-browse">or <span class="ci-browse-accent">Browse file</span></span>
+          <span class="ci-dropzone-meta">.csv, .tsv, .txt &middot; up to 5 MB (max 5,000 rows)</span>
+          <span class="import-file-pill ci-file-pill" id="csv-file-pill" hidden></span>
+        </label>
+
+        <div class="field-error ci-error-banner" id="analyze-error" role="alert" hidden></div>
+
+        <!-- Pre-flight check -->
+        <div class="import-preflight-card ci-preflight" id="csv-preflight-card" hidden>
+          <div class="import-preflight-head">
+            <span class="page-eyebrow">Pre-Flight Check</span>
+            <span class="mono import-preflight-badge" id="preflight-encoding">UTF-8 · Ready</span>
+          </div>
+          <div class="import-preflight-grid">
+            <div class="import-preflight-cell"><span>File &amp; Size</span><strong class="mono" id="preflight-file">—</strong></div>
+            <div class="import-preflight-cell"><span>Estimated Rows</span><strong class="mono" id="preflight-rows">—</strong></div>
+            <div class="import-preflight-cell"><span>Detected Delimiter</span><strong class="mono" id="preflight-delim">—</strong></div>
+            <div class="import-preflight-cell"><span>Header Columns</span><strong class="mono" id="preflight-cols">—</strong></div>
+          </div>
+          <div class="import-preflight-headers" id="preflight-headers-list"></div>
+        </div>
+
+        <!-- Quick Utility Row -->
+        <div class="ci-file-tools">
+          <button class="ci-text-btn" type="button" id="download-sample-btn">Download template</button>
+          <button class="ci-text-btn" type="button" id="csv-clear-file-btn" hidden>Clear file</button>
+        </div>
+
+        <!-- Optional Parser Overrides (Collapsed by default to keep screen uncluttered) -->
+        <details class="ci-options-details">
+          <summary class="ci-options-summary">
+            <span>Advanced parsing options</span>
+            <small>Auto-detect (recommended)</small>
+          </summary>
+          <div class="ci-options-body">
+            <div class="import-options-grid">
+              <div class="field" style="margin-bottom:0">
+                <label for="opt-delimiter">Delimiter</label>
+                <select id="opt-delimiter">
+                  <option value="auto">Auto-detect</option>
+                  <option value=",">Comma (,)</option>
+                  <option value=";">Semicolon (;)</option>
+                  <option value="&#9;">Tab (\t)</option>
+                  <option value="|">Pipe (|)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="opt-decimal">Number format</label>
+                <select id="opt-decimal">
+                  <option value="auto">Auto-detect</option>
+                  <option value="us">US (1,234.56)</option>
+                  <option value="eu">European (1.234,56)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="opt-date">Date format</label>
+                <select id="opt-date">
+                  <option value="auto">Auto-detect</option>
+                  <option value="dmy">DD/MM/YYYY</option>
+                  <option value="mdy">MM/DD/YYYY</option>
+                  <option value="ymd">YYYY-MM-DD</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="opt-currency">Fallback currency</label>
+                <select id="opt-currency">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="CHF">CHF</option>
+                  <option value="CAD">CAD (C$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="NZD">NZD (NZ$)</option>
+                  <option value="NGN">NGN (₦)</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;grid-column:1 / -1">
+                <label for="opt-timezone">Broker export timezone</label>
+                <input id="opt-timezone" type="text" list="tz-datalist" placeholder="UTC" autocomplete="off"/>
+                <datalist id="tz-datalist"></datalist>
+              </div>
+            </div>
+            <div class="import-sample-bar ci-sample-bar">
+              <span>Test samples:</span>
+              <button class="import-sample-btn" type="button" data-sample="generic">Tradevera CSV</button>
+              <button class="import-sample-btn" type="button" data-sample="mt5">MT5 CSV</button>
+              <button class="import-sample-btn" type="button" data-sample="ftmo">FTMO CSV</button>
+            </div>
+            <div class="ci-manual-preview-row">
+              <button class="btn btn-secondary ci-manual-preview-btn" id="manual-preview-btn" type="button" disabled>Preview &amp; map columns manually</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="ci-direct-result" id="direct-import-result" hidden aria-live="polite"></div>
+
+        <div class="ci-step-footer ci-step3-footer">
+          <button class="btn btn-secondary ci-back-btn" id="step3-back-btn" type="button">Back</button>
+          <button class="btn btn-primary ci-next-btn" id="analyze-btn" type="button" disabled>Import Trades</button>
+        </div>
+
+        <!-- Preview, Column Mapping & Deduplication (revealed after file analysis) -->
+        <div id="stage-preview" class="ci-preview-section" hidden>
+          <div class="ci-preview-head">
+            <div>
+              <h3 class="ci-preview-title" id="stage-preview-title">Review &amp; Confirm Import</h3>
+              <p class="ci-step-copy" id="preview-meta-copy">Check detected mappings, duplicate protection, and trades before saving.</p>
+            </div>
+          </div>
+
+          <details class="import-mapping-details ci-mapping-details" id="mapping-details">
+            <summary>
+              <span>Column Mapping (<span id="mapping-count-label">0</span> fields mapped)</span>
+              <span class="tv-status-pill is-valid">Inspect &amp; Re-map</span>
+            </summary>
+            <div class="import-mapping-health" id="mapping-health-strip"></div>
+            <div class="import-mapping-table-wrap">
+              <table class="import-mapping-table">
+                <thead>
+                  <tr>
+                    <th>CSV Column Header</th>
+                    <th>Sample Value</th>
+                    <th>Status</th>
+                    <th>Maps To Trade Vera Field</th>
+                  </tr>
+                </thead>
+                <tbody id="mapping-table-body"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:.75rem;display:flex;justify-content:flex-end">
+              <button class="btn btn-secondary" id="reanalyze-mapping-btn" type="button">Re-analyze with Custom Mapping</button>
+            </div>
+          </details>
+
+          <div class="import-preview-kpis">
+            <div class="import-kpi-tile">
+              <span>Valid / Ready</span>
+              <strong class="positive" id="kpi-valid">0</strong>
+            </div>
+            <div class="import-kpi-tile">
+              <span>Duplicates</span>
+              <strong id="kpi-duplicate">0</strong>
+            </div>
+            <div class="import-kpi-tile">
+              <span>Flagged</span>
+              <strong class="ci-warn-num" id="kpi-flagged">0</strong>
+            </div>
+            <div class="import-kpi-tile">
+              <span>Rejected / Non-Trade</span>
+              <strong class="negative" id="kpi-rejected">0</strong>
+            </div>
+          </div>
+
+          <div class="import-financial-strip" id="preview-financial-strip">
+            <div class="import-fin-cell">
+              <span>Est. Net P&amp;L</span>
+              <strong class="mono" id="fin-net-pnl">—</strong>
+              <small id="fin-gross-costs">—</small>
+            </div>
+            <div class="import-fin-cell">
+              <span>Win Rate</span>
+              <strong class="mono" id="fin-win-rate">—</strong>
+              <small id="fin-wl-split">—</small>
+            </div>
+            <div class="import-fin-cell">
+              <span>Long / Short</span>
+              <strong class="mono" id="fin-dir-split">—</strong>
+              <small id="fin-symbols-count">—</small>
+            </div>
+            <div class="import-fin-cell">
+              <span>Date Span</span>
+              <strong class="mono" id="fin-date-span">—</strong>
+              <small id="fin-exec-mode">—</small>
+            </div>
+          </div>
+
+          <div class="tv-currency-banner" id="skipped-notice" hidden></div>
+
+          <div class="import-preview-controls">
+            <div class="import-filter-tabs" id="preview-filter-tabs" role="tablist" aria-label="Filter analyzed trades">
+              <button class="import-filter-tab is-active" type="button" data-filter="all">All (<span data-count="all">0</span>)</button>
+              <button class="import-filter-tab" type="button" data-filter="valid">Valid (<span data-count="valid">0</span>)</button>
+              <button class="import-filter-tab" type="button" data-filter="duplicate">Duplicates (<span data-count="duplicate">0</span>)</button>
+              <button class="import-filter-tab" type="button" data-filter="flagged">Flagged (<span data-count="flagged">0</span>)</button>
+              <button class="import-filter-tab" type="button" data-filter="rejected">Rejected (<span data-count="rejected">0</span>)</button>
+            </div>
+            <div class="import-preview-right-tools">
+              <input class="search-input import-preview-search" id="preview-search" type="search" placeholder="Filter symbol, ticket, notes…" aria-label="Search analyzed trades"/>
+              <label class="import-reconcile-label">
+                <input type="checkbox" id="reconcile-duplicates"/>
+                <span>Reconcile duplicates</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="trade-table-wrap">
+            <table class="trade-table">
+              <thead>
+                <tr>
+                  <th style="width:36px"><input type="checkbox" id="preview-select-all" aria-label="Select all visible importable trades"/></th>
+                  <th>Symbol</th>
+                  <th>Class</th>
+                  <th>Side</th>
+                  <th>Entry Time</th>
+                  <th>Exit Time</th>
+                  <th>Entry</th>
+                  <th>Exit</th>
+                  <th>Volume</th>
+                  <th>Net P&amp;L</th>
+                  <th>Costs</th>
+                  <th>Forex Pips</th>
+                  <th>Status</th>
+                  <th>Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="preview-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="import-commit-bar">
+            <div>
+              <span class="panel-subtitle" id="commit-selection-copy">0 trades selected for import.</span>
+              <div class="field-error" id="import-commit-error" role="alert" style="margin-top:.35rem"></div>
+            </div>
+            <div class="import-header-actions">
+              <button class="btn btn-secondary" id="select-valid-only-btn" type="button">Valid Only</button>
+              <button class="btn btn-secondary" id="select-importable-btn" type="button">Select All</button>
+              <button class="btn btn-primary" id="commit-import-btn" type="button" disabled>Import Selected Trades</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Import History & Audit Trail -->
+      <details class="ci-history-details" id="stage-history">
+        <summary class="ci-history-summary">
+          <div>
+            <strong>Import History</strong>
+            <span id="history-summary-meta">0 batches logged</span>
+          </div>
+          <span class="ci-history-toggle">Show</span>
+        </summary>
+        <div class="ci-history-body">
+          <div class="import-accounts-head" style="margin-bottom:.75rem">
+            <div class="import-history-tools" style="width:100%">
+              <input class="search-input import-history-search" id="history-search" type="search" placeholder="Search file, broker, account…" aria-label="Filter batch history"/>
+              <button class="btn btn-secondary" id="refresh-history-btn" type="button">Refresh</button>
+            </div>
+          </div>
+          <div class="import-history-stats" id="history-stats-strip">
+            <div class="import-kpi-tile"><span>Total Batches</span><strong id="hist-total-batches">0</strong></div>
+            <div class="import-kpi-tile"><span>Trades Imported</span><strong class="positive" id="hist-total-imported">0</strong></div>
+            <div class="import-kpi-tile"><span>Trades Reconciled</span><strong id="hist-total-updated">0</strong></div>
+          </div>
+          <div id="history-table-wrap">
+            <div class="empty-state">Loading import history…</div>
+          </div>
+        </div>
+      </details>
+    </main>
+  </div>
+
+  <!-- Create / Edit Trading Account Modal -->
+  <div class="modal-overlay" id="account-modal" aria-hidden="true">
+    <div class="modal glass-panel ci-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="page-eyebrow">Multi-Account Ledger</div>
+          <h3 id="account-modal-title">New Trading Account</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="account-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="account-form" novalidate>
+        <input type="hidden" id="acct-edit-id"/>
+        <div class="field">
+          <label for="acct-name">Account Name</label>
+          <input id="acct-name" type="text" maxlength="120" placeholder="e.g. Exness MT5 Live" required/>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="acct-broker-key">Broker / Prop Firm</label>
+            <select id="acct-broker-key"></select>
+          </div>
+          <div class="field">
+            <label for="acct-type">Account Type</label>
+            <select id="acct-type">
+              <option value="live">Live</option>
+              <option value="prop">Prop Firm</option>
+              <option value="funded">Funded</option>
+              <option value="challenge">Challenge</option>
+              <option value="demo">Demo</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="acct-currency">Account Currency</label>
+            <select id="acct-currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="CHF">CHF</option>
+              <option value="CAD">CAD (C$)</option>
+              <option value="AUD">AUD (A$)</option>
+              <option value="NZD">NZD (NZ$)</option>
+              <option value="NGN">NGN (₦)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="acct-balance">Starting Balance <span>(optional)</span></label>
+            <input id="acct-balance" type="number" step="0.01" min="0" placeholder="e.g. 100000"/>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="acct-platform">Platform <span>(optional)</span></label>
+            <input id="acct-platform" type="text" maxlength="64" placeholder="e.g. MT5, cTrader, IBKR"/>
+          </div>
+          <div class="field">
+            <label for="acct-number">Account Number / Login <span>(optional)</span></label>
+            <input id="acct-number" type="text" maxlength="64" placeholder="e.g. 50129482"/>
+          </div>
+        </div>
+        <div class="field-error" id="account-modal-error" role="alert"></div>
+        <div class="broker-confirm-actions" style="margin-top:1rem">
+          <button class="btn btn-secondary" type="button" data-close-modal="account-modal">Cancel</button>
+          <button class="btn btn-primary" id="acct-save-btn" type="submit">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inspect Trade / Batch Details Modal -->
+  <div class="modal-overlay" id="inspect-modal" aria-hidden="true">
+    <div class="modal glass-panel broker-modal ci-modal" role="dialog" aria-modal="true" aria-labelledby="inspect-modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="page-eyebrow" id="inspect-modal-eyebrow">Row Inspection</div>
+          <h3 id="inspect-modal-title">Trade Details</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="inspect-modal" aria-label="Close inspection modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="inspect-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Styled Confirmation Modal -->
+  <div class="modal-overlay" id="confirm-modal" aria-hidden="true">
+    <div class="modal glass-panel broker-confirm-modal ci-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <button class="icon-btn" type="button" data-close-modal="confirm-modal" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="confirm-modal-message" class="broker-confirm-copy"></p>
+      <div class="broker-confirm-actions">
+        <button class="btn btn-secondary" type="button" data-close-modal="confirm-modal">Cancel</button>
+        <button class="btn btn-primary" id="confirm-modal-submit" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/workspace.js" defer></script>
+  <script src="/import-trades.js" defer></script>
+  <script src="/theme.js" defer></script>
+  <script src="/reminders.js" defer></script>
+</body>
+</html>

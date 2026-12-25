@@ -1,0 +1,1017 @@
+/* ============================================================
+   Trade Vera Pricing — Unified Fintech System (Dark Default + Light)
+   Palette: #0B0B0D bg · #121216 cards · 1px borders · #FACC15/#EAB308
+   Zero marketing gradients, zero heavy glows, zero mobile overflow.
+   ============================================================ */
+
+.pricing-page{
+  background:#0B0B0D;
+  color:#F4F4F5;
+  overflow-x:clip;
+}
+.pricing-page .site-header{
+  background:rgba(11,11,13,.9);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+}
+.pricing-page .nav-pricing,
+html[data-theme="dark"] .site-nav a.nav-pricing{
+  color:#FACC15 !important;
+}
+
+/* Shared Eyebrow & Section Header */
+.pr-eyebrow{
+  display:inline-block;
+  color:#FACC15;
+  font:600 .66rem/1 'DM Mono',var(--mono),monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.pr-section-head{
+  max-width:620px;
+}
+.pr-section-head h2{
+  margin:.6rem 0 0;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:clamp(1.6rem,3.4vw,2.45rem);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.035em;
+  color:#F4F4F5;
+}
+.pr-section-head p{
+  margin:.55rem 0 0;
+  color:#A1A1AA;
+  font-size:.9rem;
+  line-height:1.55;
+}
+
+/* 1. Hero & Billing Toggle */
+.pricing-hero{
+  padding:clamp(5.6rem,8.5vw,7.2rem) 0 clamp(1.5rem,2.6vw,2.1rem);
+  background:#0B0B0D;
+}
+.pricing-hero-inner{
+  max-width:1040px;
+  margin:0 auto;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.pricing-hero h1{
+  margin:.65rem 0 0;
+  max-width:740px;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:clamp(2.05rem,4.6vw,3.45rem);
+  font-weight:700;
+  line-height:1.06;
+  letter-spacing:-.04em;
+  color:#F4F4F5;
+}
+.pricing-hero h1 em{
+  color:#FACC15;
+  font-style:normal;
+}
+.pr-hero-sub{
+  margin:.7rem 0 0;
+  max-width:540px;
+  color:#A1A1AA;
+  font-size:.95rem;
+  line-height:1.5;
+}
+
+.pr-billing-wrap{
+  margin-top:1.35rem;
+  display:flex;
+  justify-content:center;
+  width:100%;
+}
+.pr-billing-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:4px;
+  border-radius:12px;
+  background:#121216;
+  border:1px solid rgba(255,255,255,.10);
+  max-width:100%;
+}
+.pr-billing-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:36px;
+  padding:0 16px;
+  border:none;
+  border-radius:9px;
+  background:transparent;
+  color:#A1A1AA;
+  font:600 .8rem/1 Inter,var(--sans);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .15s ease,color .15s ease;
+}
+.pr-billing-btn:hover{
+  color:#F4F4F5;
+}
+.pr-billing-btn.is-active{
+  background:#FACC15;
+  color:#0B0B0D;
+}
+.pr-save-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 6px;
+  border-radius:999px;
+  font:700 .6rem/1.2 'DM Mono',var(--mono),monospace;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  background:rgba(250,204,21,.16);
+  color:#FACC15;
+}
+.pr-billing-btn.is-active .pr-save-pill{
+  background:rgba(11,11,13,.14);
+  color:#0B0B0D;
+}
+
+/* 2. Unified Plan Cards */
+.plans-section{
+  padding:0 0 clamp(2.5rem,5vw,4rem);
+  background:#0B0B0D;
+}
+.plan-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  max-width:1040px;
+  margin:0 auto;
+  align-items:stretch;
+}
+.plan-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  min-width:0;
+  padding:24px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.10);
+  background:#121216;
+  box-shadow:none;
+}
+.plan-pro{
+  background:#141418;
+  border-color:rgba(250,204,21,.34);
+}
+.plan-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.plan-title-group{
+  min-width:0;
+}
+.plan-kicker{
+  display:block;
+  color:#FACC15;
+  font:600 .62rem/1 'DM Mono',var(--mono),monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.plan-card h2{
+  margin:.55rem 0 0;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:clamp(1.75rem,3vw,2.2rem);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.035em;
+  color:#F4F4F5;
+}
+.plan-description{
+  margin:.55rem 0 0;
+  color:#A1A1AA;
+  font-size:.84rem;
+  line-height:1.5;
+  max-width:340px;
+}
+.plan-status{
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+  padding:.36rem .68rem;
+  border-radius:999px;
+  font:600 .56rem/1 'DM Mono',var(--mono),monospace;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.plan-status-free{
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);
+  color:#D4D4D8;
+}
+.plan-status-trial{
+  border:1px solid rgba(250,204,21,.36);
+  background:rgba(250,204,21,.10);
+  color:#FACC15;
+}
+
+.plan-price{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  min-height:54px;
+  margin:1.75rem 0 1.25rem;
+}
+.plan-price-main{
+  display:inline-flex;
+  align-items:baseline;
+  gap:.38rem;
+  flex-shrink:0;
+}
+.plan-price-main strong{
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:clamp(2.2rem,4vw,2.85rem);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.04em;
+  color:#F4F4F5;
+}
+.plan-price-cadence{
+  color:#A1A1AA;
+  font:500 .86rem/1 Inter,var(--sans);
+}
+.plan-price-note{
+  color:#A1A1AA;
+  font:500 .72rem/1.35 Inter,var(--sans);
+  max-width:165px;
+}
+
+/* Unified CTA Buttons */
+.pricing-page .button.plan-cta{
+  width:100%;
+  min-height:46px;
+  height:46px;
+  padding:0 18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:11px;
+  font:700 .88rem/1 Inter,var(--sans);
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  box-shadow:none;
+  text-decoration:none;
+  box-sizing:border-box;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.pricing-page .button.plan-cta-primary{
+  background:#FACC15;
+  border:1px solid #EAB308;
+  color:#0B0B0D;
+}
+.pricing-page .button.plan-cta-primary:hover{
+  background:#FDE047;
+  border-color:#FACC15;
+  box-shadow:none;
+}
+.pricing-page .button.plan-cta-secondary{
+  background:#17171C;
+  border:1px solid rgba(255,255,255,.15);
+  color:#F4F4F5;
+}
+.pricing-page .button.plan-cta-secondary:hover{
+  background:#1E1E24;
+  border-color:rgba(255,255,255,.26);
+  box-shadow:none;
+}
+
+.plan-divider{
+  height:1px;
+  margin:1.35rem 0 1.1rem;
+  background:rgba(255,255,255,.085);
+}
+.plan-card h3{
+  margin:0;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+  color:#F4F4F5;
+}
+.feature-list{
+  display:grid;
+  gap:.72rem;
+  margin:.9rem 0 0;
+  padding:0;
+  list-style:none;
+  color:#D4D4D8;
+  font-size:.84rem;
+  line-height:1.42;
+}
+.feature-list li{
+  position:relative;
+  padding-left:1.45rem;
+}
+.feature-list li:before{
+  content:'✓';
+  position:absolute;
+  left:0;
+  top:0;
+  color:#FACC15;
+  font:700 .85rem/1.42 Inter,var(--sans);
+}
+
+/* 3. Comparison Matrix */
+.comparison-section{
+  padding:clamp(2.5rem,5vw,4rem) 0;
+  background:#0B0B0D;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.comparison-section .container{
+  max-width:1040px;
+}
+.comparison-card{
+  margin-top:1.5rem;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.09);
+  background:#121216;
+  overflow:hidden;
+}
+.comparison-scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.comparison-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:340px;
+}
+.comparison-table th,
+.comparison-table td{
+  padding:13px 18px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  text-align:left;
+  font-size:.84rem;
+  line-height:1.35;
+}
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td{
+  border-bottom:none;
+}
+.comparison-table thead th{
+  background:#16161B;
+  color:#A1A1AA;
+  font:600 .66rem/1 'DM Mono',var(--mono),monospace;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.comparison-table thead th.is-pro{
+  color:#FACC15;
+}
+.comparison-table tbody th{
+  font-weight:500;
+  color:#E4E4E7;
+  position:sticky;
+  left:0;
+  background:#121216;
+  z-index:1;
+}
+.comparison-table tbody td{
+  text-align:center;
+  width:110px;
+}
+.comparison-table thead th.cmp-col-tier{
+  text-align:center;
+  width:110px;
+}
+.comparison-table tbody td.is-pro{
+  background:rgba(250,204,21,.035);
+}
+.cmp-check{
+  color:#FACC15;
+  font-weight:700;
+  font-size:.9rem;
+}
+.cmp-dash{
+  color:#52525B;
+  font-weight:600;
+}
+
+/* 4. FAQ Accordion */
+.pricing-faq{
+  padding:clamp(2.5rem,5vw,4rem) 0;
+  background:#0B0B0D;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.pricing-faq-grid{
+  max-width:1040px;
+  display:grid;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:start;
+}
+.pricing-faq .faq-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:0;
+  border:none;
+}
+.pricing-faq details{
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.09);
+  background:#121216;
+  padding:0;
+  overflow:hidden;
+}
+.pricing-faq details[open]{
+  border-color:rgba(250,204,21,.28);
+}
+.pricing-faq summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 18px;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:.92rem;
+  font-weight:600;
+  line-height:1.35;
+  color:#F4F4F5;
+  cursor:pointer;
+}
+.pricing-faq summary::-webkit-details-marker{
+  display:none;
+}
+.faq-plus{
+  flex-shrink:0;
+  color:#FACC15;
+  font:500 1.1rem/1 'DM Mono',var(--mono),monospace;
+  transition:transform .16s ease;
+}
+.pricing-faq details[open] .faq-plus{
+  transform:rotate(45deg);
+}
+.pricing-faq details p{
+  margin:0;
+  padding:0 18px 16px;
+  color:#A1A1AA;
+  font-size:.84rem;
+  line-height:1.58;
+}
+
+/* 5. Compact Fintech Mobile Preview Strip */
+.mobile-showcase{
+  padding:clamp(1.5rem,4vw,3rem) 0;
+  background:#0B0B0D;
+}
+.mobile-showcase .container{
+  max-width:1040px;
+}
+.mobile-showcase-card{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(1.5rem,4vw,2.75rem);
+  align-items:center;
+  padding:clamp(1.4rem,3vw,2.2rem);
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.09);
+  background:#121216;
+}
+.mobile-showcase-copy h2{
+  margin:.55rem 0 0;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:clamp(1.45rem,2.8vw,2rem);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.03em;
+  color:#F4F4F5;
+}
+.mobile-showcase-copy p{
+  margin:.6rem 0 0;
+  color:#A1A1AA;
+  font-size:.88rem;
+  line-height:1.55;
+  max-width:460px;
+}
+.mobile-signals{
+  display:grid;
+  gap:.5rem;
+  margin-top:1.1rem;
+  color:#D4D4D8;
+  font-size:.82rem;
+}
+.mobile-signals span{
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+}
+.mobile-preview-panel{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);
+  background:#0B0B0D;
+  min-width:0;
+}
+.mp-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.mp-brand{
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:.82rem;
+  font-weight:700;
+  color:#F4F4F5;
+}
+.mp-badge{
+  font:600 .58rem/1 'DM Mono',var(--mono),monospace;
+  letter-spacing:.08em;
+  color:#FACC15;
+  background:rgba(250,204,21,.10);
+  border:1px solid rgba(250,204,21,.28);
+  padding:4px 7px;
+  border-radius:999px;
+}
+.mp-kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.mp-kpi{
+  padding:9px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.08);
+  background:#121216;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+}
+.mp-kpi small{
+  font:600 .56rem/1 'DM Mono',var(--mono),monospace;
+  letter-spacing:.08em;
+  color:#71717A;
+}
+.mp-kpi strong{
+  font:700 .92rem/1.1 'DM Mono',var(--mono),monospace;
+  color:#F4F4F5;
+}
+.mp-kpi strong.is-win,
+.mp-r.is-win{
+  color:#4ADE80;
+}
+.mp-r.is-loss{
+  color:#F87171;
+}
+.mp-trade-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 11px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.07);
+  background:#121216;
+}
+.mp-trade-row strong{
+  display:block;
+  font-size:.82rem;
+  color:#F4F4F5;
+}
+.mp-trade-row small{
+  display:block;
+  font-size:.7rem;
+  color:#71717A;
+  margin-top:2px;
+}
+.mp-r{
+  font:700 .8rem/1 'DM Mono',var(--mono),monospace;
+  white-space:nowrap;
+}
+
+/* 6. Closing CTA */
+.final-cta{
+  padding:clamp(1.25rem,3vw,2.5rem) 0 clamp(3rem,6vw,4.5rem);
+  background:#0B0B0D;
+}
+.final-cta .container{
+  max-width:1040px;
+}
+.final-cta-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.5rem;
+  padding:clamp(1.4rem,3vw,2rem);
+  border-radius:16px;
+  border:1px solid rgba(250,204,21,.28);
+  background:#141418;
+}
+.final-cta-copy h2{
+  margin:.5rem 0 0;
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:clamp(1.35rem,2.6vw,1.9rem);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.03em;
+  color:#F4F4F5;
+}
+.final-cta-copy p{
+  margin:.45rem 0 0;
+  color:#A1A1AA;
+  font-size:.86rem;
+  line-height:1.5;
+}
+.final-cta-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.final-cta-actions .button.plan-cta{
+  width:auto;
+  min-width:130px;
+}
+
+/* Light Theme Adaptation */
+html[data-theme="light"] .pricing-page{
+  background:#FFFFFF;
+  color:#0B0B0D;
+}
+html[data-theme="light"] .pricing-page .site-header{
+  background:rgba(255,255,255,.94);
+  border-bottom-color:rgba(17,24,39,.10);
+}
+html[data-theme="light"] .pricing-page .nav-pricing,
+html[data-theme="light"] .site-nav a.nav-pricing{
+  color:#A16207 !important;
+}
+html[data-theme="light"] .pr-eyebrow,
+html[data-theme="light"] .plan-kicker,
+html[data-theme="light"] .pricing-hero h1 em{
+  color:#A16207;
+}
+html[data-theme="light"] .pricing-hero,
+html[data-theme="light"] .plans-section,
+html[data-theme="light"] .comparison-section,
+html[data-theme="light"] .pricing-faq,
+html[data-theme="light"] .mobile-showcase,
+html[data-theme="light"] .final-cta{
+  background:#FFFFFF;
+  border-top-color:rgba(17,24,39,.08);
+}
+html[data-theme="light"] .pricing-hero h1,
+html[data-theme="light"] .pr-section-head h2,
+html[data-theme="light"] .plan-card h2,
+html[data-theme="light"] .plan-card h3,
+html[data-theme="light"] .plan-price-main strong,
+html[data-theme="light"] .pricing-faq summary,
+html[data-theme="light"] .mobile-showcase-copy h2,
+html[data-theme="light"] .final-cta-copy h2,
+html[data-theme="light"] .mp-brand,
+html[data-theme="light"] .mp-kpi strong,
+html[data-theme="light"] .mp-trade-row strong,
+html[data-theme="light"] .comparison-table tbody th{
+  color:#0B0B0D;
+}
+html[data-theme="light"] .pr-hero-sub,
+html[data-theme="light"] .pr-section-head p,
+html[data-theme="light"] .plan-description,
+html[data-theme="light"] .plan-price-cadence,
+html[data-theme="light"] .plan-price-note,
+html[data-theme="light"] .pricing-faq details p,
+html[data-theme="light"] .mobile-showcase-copy p,
+html[data-theme="light"] .final-cta-copy p,
+html[data-theme="light"] .pr-billing-btn:not(.is-active){
+  color:#4B5563;
+}
+html[data-theme="light"] .pr-billing-toggle,
+html[data-theme="light"] .plan-card,
+html[data-theme="light"] .comparison-card,
+html[data-theme="light"] .pricing-faq details,
+html[data-theme="light"] .mobile-showcase-card,
+html[data-theme="light"] .final-cta-card{
+  background:#FFFFFF;
+  border-color:rgba(17,24,39,.12);
+}
+html[data-theme="light"] .plan-pro,
+html[data-theme="light"] .final-cta-card{
+  background:#FFFDF5;
+  border-color:rgba(202,138,4,.42);
+}
+html[data-theme="light"] .plan-status-free{
+  background:#F3F4F6;
+  border-color:rgba(17,24,39,.12);
+  color:#374151;
+}
+html[data-theme="light"] .plan-status-trial,
+html[data-theme="light"] .pr-save-pill,
+html[data-theme="light"] .mp-badge{
+  background:rgba(250,204,21,.22);
+  border-color:rgba(202,138,4,.36);
+  color:#854D0E;
+}
+html[data-theme="light"] .feature-list,
+html[data-theme="light"] .mobile-signals{
+  color:#1F2937;
+}
+html[data-theme="light"] .feature-list li:before,
+html[data-theme="light"] .cmp-check,
+html[data-theme="light"] .faq-plus{
+  color:#A16207;
+}
+html[data-theme="light"] .plan-divider{
+  background:rgba(17,24,39,.09);
+}
+html[data-theme="light"] .pricing-page .button.plan-cta-secondary{
+  background:#F8F8FA;
+  border-color:rgba(17,24,39,.15);
+  color:#0B0B0D;
+}
+html[data-theme="light"] .comparison-table thead th{
+  background:#F3F4F6;
+  color:#4B5563;
+}
+html[data-theme="light"] .comparison-table thead th.is-pro{
+  color:#854D0E;
+}
+html[data-theme="light"] .comparison-table th,
+html[data-theme="light"] .comparison-table td{
+  border-bottom-color:rgba(17,24,39,.08);
+}
+html[data-theme="light"] .comparison-table tbody th{
+  background:#FFFFFF;
+}
+html[data-theme="light"] .comparison-table tbody td.is-pro{
+  background:rgba(250,204,21,.08);
+}
+html[data-theme="light"] .mobile-preview-panel{
+  background:#F8F8FA;
+  border-color:rgba(17,24,39,.10);
+}
+html[data-theme="light"] .mp-kpi,
+html[data-theme="light"] .mp-trade-row{
+  background:#FFFFFF;
+  border-color:rgba(17,24,39,.09);
+}
+html[data-theme="light"] .mp-kpi strong.is-win,
+html[data-theme="light"] .mp-r.is-win{
+  color:#15803D;
+}
+html[data-theme="light"] .mp-r.is-loss{
+  color:#DC2626;
+}
+
+/* Responsive (Mobile 360px-430px & Tablet) */
+@media(max-width:860px){
+  .plan-grid,
+  .pricing-faq-grid,
+  .mobile-showcase-card{
+    grid-template-columns:1fr;
+  }
+  .final-cta-card{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .final-cta-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .final-cta-actions .button.plan-cta{
+    width:100%;
+    min-width:0;
+  }
+}
+@media(max-width:560px){
+  .pricing-hero{
+    padding:4.8rem 0 1.25rem;
+  }
+  .pricing-hero-inner{
+    text-align:left;
+    align-items:flex-start;
+  }
+  .pricing-hero h1{
+    font-size:clamp(1.9rem,8.8vw,2.45rem);
+  }
+  .pr-hero-sub{
+    font-size:.88rem;
+  }
+  .pr-billing-wrap{
+    justify-content:flex-start;
+    margin-top:1.1rem;
+  }
+  .pr-billing-toggle{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+  }
+  .pr-billing-btn{
+    padding:0 10px;
+    font-size:.76rem;
+    gap:5px;
+  }
+  .plan-card{
+    padding:18px 16px;
+  }
+  .plan-top{
+    gap:8px;
+  }
+  .plan-status{
+    padding:.3rem .55rem;
+    font-size:.5rem;
+  }
+  .plan-price{
+    margin:1.35rem 0 1.05rem;
+    gap:8px;
+  }
+  .plan-price-note{
+    max-width:142px;
+    font-size:.69rem;
+  }
+  .feature-list{
+    font-size:.81rem;
+    gap:.66rem;
+  }
+  .comparison-table th,
+  .comparison-table td{
+    padding:11px 12px;
+    font-size:.78rem;
+  }
+  .comparison-table tbody td,
+  .comparison-table thead th.cmp-col-tier{
+    width:64px;
+    padding-left:6px;
+    padding-right:6px;
+  }
+  .pricing-faq summary{
+    padding:14px 14px;
+    font-size:.86rem;
+  }
+  .pricing-faq details p{
+    padding:0 14px 14px;
+    font-size:.8rem;
+  }
+  .mobile-showcase-card{
+    padding:18px 16px;
+  }
+  .final-cta-card{
+    padding:18px 16px;
+  }
+  .final-cta-actions{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+}
+
+/* ============================================================
+   Theme Token Shield (Overrides global styles.css specificity)
+   Fixes dark-mode CTA copy contrast, stray light-mode shadows,
+   FAQ body muting, mobile showcase surface, and button contrast.
+   ============================================================ */
+body.pricing-page{
+  --pr-bg:#0B0B0D;
+  --pr-card:#121216;
+  --pr-card-pro:#141418;
+  --pr-border:rgba(255,255,255,.10);
+  --pr-border-pro:rgba(250,204,21,.34);
+  --pr-text:#F4F4F5;
+  --pr-muted:#A1A1AA;
+  --pr-accent:#FACC15;
+  --pr-btn-sec-bg:#1C1C22;
+  --pr-btn-sec-border:rgba(255,255,255,.22);
+  --pr-btn-sec-text:#F4F4F5;
+  --pr-btn-sec-hover:#25252D;
+}
+html[data-theme="light"] body.pricing-page{
+  --pr-bg:#FFFFFF;
+  --pr-card:#FFFFFF;
+  --pr-card-pro:#FFFDF5;
+  --pr-border:rgba(17,24,39,.12);
+  --pr-border-pro:rgba(202,138,4,.42);
+  --pr-text:#0B0B0D;
+  --pr-muted:#52525B;
+  --pr-accent:#9A6700;
+  --pr-btn-sec-bg:#FFFFFF;
+  --pr-btn-sec-border:rgba(17,24,39,.20);
+  --pr-btn-sec-text:#0B0B0D;
+  --pr-btn-sec-hover:#F4F4F5;
+}
+
+/* Closing CTA Card — beats styles.css .final-cta p:not(.section-kicker) */
+body.pricing-page .final-cta,
+html[data-theme="dark"] body.pricing-page .final-cta,
+html[data-theme="light"] body.pricing-page .final-cta{
+  background:var(--pr-bg);
+  color:var(--pr-text);
+  border-top:none;
+  box-shadow:none;
+}
+body.pricing-page .final-cta .final-cta-card,
+html[data-theme="dark"] body.pricing-page .final-cta .final-cta-card,
+html[data-theme="light"] body.pricing-page .final-cta .final-cta-card{
+  background:var(--pr-card-pro);
+  border:1px solid var(--pr-border-pro);
+  box-shadow:none;
+}
+body.pricing-page .final-cta .pr-eyebrow,
+html[data-theme="dark"] body.pricing-page .final-cta .pr-eyebrow,
+html[data-theme="light"] body.pricing-page .final-cta .pr-eyebrow{
+  color:var(--pr-accent);
+}
+body.pricing-page .final-cta .final-cta-copy h2,
+html[data-theme="dark"] body.pricing-page .final-cta .final-cta-copy h2,
+html[data-theme="light"] body.pricing-page .final-cta .final-cta-copy h2{
+  color:var(--pr-text);
+}
+body.pricing-page .final-cta .final-cta-copy p:not(.section-kicker),
+html[data-theme="dark"] body.pricing-page .final-cta .final-cta-copy p:not(.section-kicker),
+html[data-theme="light"] body.pricing-page .final-cta .final-cta-copy p:not(.section-kicker){
+  color:var(--pr-muted);
+  margin:.55rem 0 0;
+  max-width:520px;
+  font-size:.9rem;
+  line-height:1.55;
+}
+
+/* Primary & Secondary CTAs — high contrast in both modes */
+body.pricing-page .button.plan-cta-primary,
+html[data-theme="dark"] body.pricing-page .button.plan-cta-primary,
+html[data-theme="light"] body.pricing-page .button.plan-cta-primary{
+  background:#FACC15;
+  border:1px solid #EAB308;
+  color:#0B0B0D !important;
+  box-shadow:none;
+}
+body.pricing-page .button.plan-cta-primary:hover,
+html[data-theme="dark"] body.pricing-page .button.plan-cta-primary:hover,
+html[data-theme="light"] body.pricing-page .button.plan-cta-primary:hover{
+  background:#FDE047;
+  border-color:#FACC15;
+  color:#0B0B0D !important;
+}
+body.pricing-page .button.plan-cta-secondary,
+html[data-theme="dark"] body.pricing-page .button.plan-cta-secondary,
+html[data-theme="light"] body.pricing-page .button.plan-cta-secondary{
+  background:var(--pr-btn-sec-bg);
+  border:1px solid var(--pr-btn-sec-border);
+  color:var(--pr-btn-sec-text);
+  box-shadow:none;
+}
+body.pricing-page .button.plan-cta-secondary:hover,
+html[data-theme="dark"] body.pricing-page .button.plan-cta-secondary:hover,
+html[data-theme="light"] body.pricing-page .button.plan-cta-secondary:hover{
+  background:var(--pr-btn-sec-hover);
+  border-color:var(--pr-border-pro);
+  color:var(--pr-btn-sec-text);
+}
+
+/* Mobile Showcase outer section — beats styles.css dark box-shadow/bg */
+body.pricing-page .mobile-showcase,
+html[data-theme="dark"] body.pricing-page .mobile-showcase,
+html[data-theme="light"] body.pricing-page .mobile-showcase{
+  background:var(--pr-bg);
+  border:none;
+  box-shadow:none;
+}
+
+/* FAQ Accordion copy — crisp muted contrast in both modes */
+body.pricing-page .pricing-faq .faq-list summary,
+html[data-theme="dark"] body.pricing-page .pricing-faq .faq-list summary,
+html[data-theme="light"] body.pricing-page .pricing-faq .faq-list summary{
+  color:var(--pr-text);
+}
+body.pricing-page .pricing-faq .faq-list p,
+html[data-theme="dark"] body.pricing-page .pricing-faq .faq-list p,
+html[data-theme="light"] body.pricing-page .pricing-faq .faq-list p{
+  color:var(--pr-muted);
+}
+
+/* Hero & Plan cards copy lock */
+body.pricing-page .pr-hero-sub,
+html[data-theme="dark"] body.pricing-page .pr-hero-sub,
+html[data-theme="light"] body.pricing-page .pr-hero-sub,
+body.pricing-page .pr-section-head p,
+html[data-theme="dark"] body.pricing-page .pr-section-head p,
+html[data-theme="light"] body.pricing-page .pr-section-head p,
+body.pricing-page .plan-description,
+html[data-theme="dark"] body.pricing-page .plan-description,
+html[data-theme="light"] body.pricing-page .plan-description,
+body.pricing-page .plan-price-note,
+html[data-theme="dark"] body.pricing-page .plan-price-note,
+html[data-theme="light"] body.pricing-page .plan-price-note{
+  color:var(--pr-muted);
+}
+
